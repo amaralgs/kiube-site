@@ -3,10 +3,14 @@
 
 Run from anywhere:  python3 tools/build.py
 """
+import json
+from urllib.parse import quote
 import pathlib
+import datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://kiube.werker.com.br"
+LASTMOD = datetime.date.today().isoformat()
 UPDATED = {"en": "November 17, 2026", "pt": "17 de novembro de 2026"}
 
 STAGES = ["stage_1_white_cross", "stage_2_white_corners", "stage_3_middle_layer", "stage_4_yellow_cross",
@@ -152,6 +156,71 @@ T = {
  },
 }
 
+EXTRA = {
+ "en": {
+  "nav_faq": "FAQ",
+  "skip": "Skip to content",
+  "cta_notify": "Notify me at launch",
+  "notify_subject": "Notify me when Kiube launches",
+  "pause": "Pause animation", "resume": "Resume animation",
+  "share_alt": "Kiube: a colourful 3×3 puzzle cube and the text Learn the cube. One move at a time.",
+  "faq_eyebrow": "FAQ", "faq_h2": "Quick answers.",
+  "faq_lead": "The questions people ask most before trying Kiube.",
+  "faq": [
+    ("How does Kiube teach you to solve the 3×3 puzzle cube?",
+     "Kiube uses a layer-by-layer beginner method in 7 steps: the white cross, the white corners, the middle layer, the yellow cross, the yellow edges, positioning the corners and orienting the corners. Each step shows a flat view of the state you want and a 3D cube that animates every move."),
+    ("Do I need a physical cube?",
+     "To practice, yes: a standard 3×3 puzzle cube. Kiube shows what each step builds and how every move turns, but the moves are learned in your hands."),
+    ("What age is Kiube for?",
+     "Kiube is made for teenagers and adults. It is not directed to children under 13."),
+    ("How long does it take to learn?",
+     "It depends on the person. Kiube splits the method into 7 small steps with no deadline, so you can stop and come back to the step where you were."),
+    ("Is Kiube free?",
+     "The test version is free. A free version with ads and a paid ad-free version are planned; prices are not set yet."),
+    ("When does Kiube launch?",
+     "There is no date yet. Kiube is in testing on TestFlight. Send an e-mail from the button on this page to be notified at launch."),
+    ("Do I need an account?",
+     "No. There is no sign-up, and your progress stays on your device."),
+    ("Which languages and devices does it support?",
+     "Portuguese and English, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date."),
+    ("Will the camera help me when I get stuck?",
+     "It is planned, not available yet. The idea is to recognise which step your cube is at and show the next one."),
+  ],
+ },
+ "pt": {
+  "nav_faq": "Perguntas",
+  "skip": "Ir para o conteúdo",
+  "cta_notify": "Avise-me no lançamento",
+  "notify_subject": "Avise-me do lançamento do Kiube",
+  "pause": "Pausar animação", "resume": "Retomar animação",
+  "share_alt": "Kiube: um cubo mágico 3×3 colorido e o texto Aprenda o cubo. Um movimento por vez.",
+  "faq_eyebrow": "Perguntas frequentes", "faq_h2": "Respostas rápidas.",
+  "faq_lead": "As dúvidas mais comuns antes de experimentar o Kiube.",
+  "faq": [
+    ("Como o Kiube ensina a resolver o cubo mágico 3×3?",
+     "O Kiube usa um método para iniciantes, por camadas, em 7 etapas: a cruz branca, os cantos brancos, a camada do meio, a cruz amarela, as arestas amarelas, posicionar os cantos e orientar os cantos. Cada etapa mostra uma vista plana do estado que você quer alcançar e um cubo 3D que anima cada movimento."),
+    ("Preciso ter um cubo de verdade?",
+     "Para praticar, sim: um cubo mágico 3×3 comum. O Kiube mostra o que cada etapa constrói e como cada movimento gira, mas os movimentos se aprendem com o cubo nas mãos."),
+    ("Para que idade é o Kiube?",
+     "O Kiube é feito para adolescentes e adultos. Não é direcionado a crianças menores de 13 anos."),
+    ("Quanto tempo leva para aprender?",
+     "Depende de cada pessoa. O Kiube divide o método em 7 etapas pequenas, sem prazo, para você parar e voltar de onde estava."),
+    ("O Kiube é grátis?",
+     "A versão de teste é gratuita. Estão planejadas uma versão gratuita com anúncios e uma paga sem anúncios; os preços ainda não foram definidos."),
+    ("Quando o Kiube será lançado?",
+     "Ainda não há data. O Kiube está em teste no TestFlight. Envie um e-mail pelo botão desta página para ser avisado no lançamento."),
+    ("Preciso criar uma conta?",
+     "Não. Não há cadastro, e o seu progresso fica no seu aparelho."),
+    ("Quais idiomas e aparelhos o Kiube suporta?",
+     "Português e inglês, no iPhone e no iPad (iOS 16 ou mais recente). O Android está previsto para uma etapa posterior, sem data."),
+    ("A câmera vai me ajudar quando eu travar?",
+     "Está planejado, ainda não existe. A ideia é reconhecer em que etapa está o seu cubo e mostrar a próxima."),
+  ],
+ },
+}
+for _l in EXTRA:
+    T[_l].update(EXTRA[_l])
+
 PAGES = {"index": "index.html", "about": "about.html", "privacy": "privacy.html"}
 
 
@@ -170,9 +239,24 @@ def head(lang, page, title, desc):
     pre = "" if lang == "en" else "../"
     ld = ""
     if page == "index":
-        ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication",'
-              '"name":"Kiube","applicationCategory":"EducationalApplication","operatingSystem":"iOS, iPadOS",'
-              f'"description":"{t["desc"]}","inLanguage":["en","pt-BR"],"author":{{"@type":"Person","name":"Gilberto Amaral"}}}}</script>')
+        page_url = canon
+        app = {
+            "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kiube",
+            "url": page_url, "image": f"{BASE}/icon.png",
+            "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, iPadOS",
+            "description": t["desc"], "inLanguage": ["en", "pt-BR"], "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL",
+                       "availability": "https://schema.org/PreOrder"},
+            "author": {"@type": "Person", "name": "Gilberto Amaral"},
+        }
+        faq = {
+            "@context": "https://schema.org", "@type": "FAQPage", "inLanguage": t["html_lang"],
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]],
+        }
+        ld = "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n'
+                     for o in (app, faq))
+    share = f"{BASE}/assets/share-{lang}.png"
     return f'''<!doctype html>
 <html lang="{t['html_lang']}">
 <head>
@@ -189,15 +273,21 @@ def head(lang, page, title, desc):
 <link rel="icon" href="{pre}icon.png">
 <link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{BASE}/icon.png">
+<meta property="og:image" content="{share}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{t['share_alt']}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{t['og']}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{share}">
+<meta name="twitter:image:alt" content="{t['share_alt']}">
 <link rel="stylesheet" href="{pre}assets/style.css">
 {ld}
 </head>
 <body>
+<a class="skip" href="#main">{t['skip']}</a>
 '''
 
 
@@ -209,6 +299,7 @@ def topbar(lang, page, full):
     other_lang = "pt-BR" if lang == "en" else "en"
     nav = (f'<a class="hide-sm" href="#features">{t["nav_features"]}</a>'
            f'<a class="hide-sm" href="#method">{t["nav_method"]}</a>'
+           f'<a class="hide-sm" href="#faq">{t["nav_faq"]}</a>'
            f'<a class="hide-sm" href="#privacy">{t["nav_privacy"]}</a>'
            f'<a href="#get">{t["nav_get"]}</a>') if full else f'<a href="./">{t["home"]}</a>'
     home = "./"
@@ -252,17 +343,17 @@ def index(lang):
     t = T[lang]
     pre = "" if lang == "en" else "../"
     out = [head(lang, "index", t["title"], t["desc"]), topbar(lang, "index", True)]
-    out.append(f'''<main>
+    out.append(f'''<main id="main">
 <section class="hero">
   <div class="floor" aria-hidden="true"></div>
   <div class="wrap">
     <p class="kicker">{t['kicker']}</p>
     {cube()}
+    <button type="button" class="pause" id="pause" hidden aria-pressed="false" data-pause="{t['pause']}" data-resume="{t['resume']}">{t['pause']}</button>
     <h1>{t['h1']}</h1>
     <p class="sub">{t['sub']}</p>
     <div class="row">
-      <!-- Troque pelo link da App Store/TestFlight quando estiver publicado -->
-      <a class="btn soon" href="#get" aria-disabled="true">{t['cta_soon']}</a>
+      <a class="btn primary" href="mailto:contato@amaral.pro?subject={quote(t['notify_subject'])}">{t['cta_notify']}</a>
       <a class="btn ghost" href="privacy.html">{t['cta_read']}</a>
     </div>
   </div>
@@ -301,7 +392,7 @@ def index(lang):
       <h2>{t['n_h2']}</h2>
       <p class="lead" style="margin-bottom:0">{t['n_lead']}</p>
     </div>
-    <div class="moves" role="img" aria-label="{' '.join(t['n_moves'])}">
+    <div class="moves">
       {''.join(f'<span>{m}</span>' for m in t['n_moves'])}
       <small>{t['n_caption']}</small>
     </div>
@@ -342,20 +433,35 @@ def index(lang):
   </div>
 </section>
 
+<section class="block alt" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">{t['faq_eyebrow']}</p>
+    <h2>{t['faq_h2']}</h2>
+    <p class="lead">{t['faq_lead']}</p>
+    <div class="grid faq">
+''' + ''.join(f'      <div class="card"><h3>{q}</h3><p>{a}</p></div>\n' for q, a in t['faq']) + f'''    </div>
+  </div>
+</section>
+
 <section class="block cta" id="get">
   <div class="wrap">
     <p class="eyebrow">{t['g_eyebrow']}</p>
     <h2>{t['g_h2']}</h2>
     <p class="lead">{t['g_lead']}</p>
     <div class="row">
-      <a class="btn soon" href="#get" aria-disabled="true">{t['cta_soon']}</a>
+      <a class="btn primary" href="mailto:contato@amaral.pro?subject={quote(t['notify_subject'])}">{t['cta_notify']}</a>
     </div>
     <p class="small" style="margin-top:18px">{t['g_small']} <a href="privacy.html">{t['privacy']}</a></p>
   </div>
 </section>
 </main>
 ''')
-    out.append(footer(lang, "index"))
+    out.append(footer(lang, "index").replace('</body>', '''<script>
+(function(){var b=document.getElementById('pause');if(!b)return;b.hidden=false;
+b.addEventListener('click',function(){var p=document.documentElement.classList.toggle('paused');
+b.setAttribute('aria-pressed',p?'true':'false');b.textContent=p?b.dataset.resume:b.dataset.pause;});})();
+</script>
+''' + '</body>'))
     return "".join(out)
 
 
@@ -363,7 +469,7 @@ def about(lang):
     t = T[lang]
     body = "".join(f"  <p>{p}</p>\n" for p in t["about_p"])
     return (head(lang, "about", t["about_title"], t["about_desc"]) + topbar(lang, "about", False)
-            + f'''<main class="page">
+            + f'''<main class="page" id="main">
   <h1>{t['about_h1']}</h1>
 {body}  <h2>{t['about_dev_h']}</h2>
   <p>{t['about_dev_p']}</p>
@@ -379,7 +485,7 @@ def privacy(lang):
     t = T[lang]
     body = "".join(f"  <h2>{h}</h2>\n  <p>{p}</p>\n" for h, p in t["priv"])
     return (head(lang, "privacy", t["priv_title"], t["desc"]) + topbar(lang, "privacy", False)
-            + f'''<main class="page">
+            + f'''<main class="page" id="main">
   <h1>{t['priv_h1']}</h1>
   <p class="small">{t['priv_meta'].format(d=UPDATED[lang])}</p>
   <div class="promise"><strong>{t['promise_h']}</strong><p>{t['promise_p']}</p></div>
@@ -393,10 +499,40 @@ def sitemap():
         for lang in ("en", "pt"):
             own, en, pt = urls(lang, page)
             loc = en if lang == "en" else pt
-            rows.append(f'  <url><loc>{loc}</loc><xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
+            rows.append(f'  <url><loc>{loc}</loc><lastmod>{LASTMOD}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
                         f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{pt}"/></url>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+
+
+
+def llms_txt():
+    t = T["en"]
+    faq = "\n".join(f"- {q} {a}" for q, a in t["faq"])
+    return f"""# Kiube
+
+> Kiube is an iPhone and iPad app that teaches how to solve the classic 3x3 puzzle cube ("cubo magico" in Portuguese) with a clear 7-step beginner method, a flat view of the cube and animated 3D moves. Available in Portuguese and English. No account. Currently in testing on TestFlight; not yet on the App Store.
+
+## Pages
+
+- [Home (English)]({BASE}/): what Kiube is, the 7 steps, features, FAQ
+- [Home (Portuguese)]({BASE}/pt/): versao em portugues (cubo magico)
+- [About]({BASE}/about.html): the app and its developer
+- [Privacy policy]({BASE}/privacy.html): no data collected, everything stays on the device
+- [Politica de privacidade]({BASE}/pt/privacy.html)
+
+## The method in 7 steps
+
+1. White cross  2. White corners  3. Middle layer  4. Yellow cross  5. Yellow edges  6. Position the yellow corners  7. Orient the yellow corners
+
+## Frequently asked questions
+
+{faq}
+
+## Contact
+
+contato@amaral.pro (developer: Gilberto Amaral)
+"""
 
 
 def main():
@@ -407,6 +543,7 @@ def main():
         (d / "about.html").write_text(about(lang))
         (d / "privacy.html").write_text(privacy(lang))
     (ROOT / "sitemap.xml").write_text(sitemap())
+    (ROOT / "llms.txt").write_text(llms_txt())
     print("site generated")
 
 
