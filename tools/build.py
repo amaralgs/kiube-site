@@ -60,7 +60,7 @@ T = {
   "g_lead": "iPhone and iPad. Available in Portuguese and English.",
   "g_small": "Kiube keeps your data on your device.",
   "r_eyebrow": "On the roadmap", "r_h2": "What comes next.",
-  "r_lead": "Planned, not promised: guidance with your own cube in 3D after you scan it, and other puzzles after the 3×3 — 2×2, pyramid, 4×4 and 5×5.",
+  "r_lead": "Planned, not promised: other puzzles after the 3×3 — 2×2, pyramid, 4×4 and 5×5.",
   "about_title": "About Kiube – Learn to solve the puzzle cube", "about_desc": "About Kiube, an app that teaches the 3×3 puzzle cube step by step, and the developer behind it.",
   "about_h1": "About Kiube",
   "about_p": [
@@ -127,7 +127,7 @@ T = {
   "g_lead": "iPhone e iPad. Disponível em português e inglês.",
   "g_small": "O Kiube mantém seus dados no seu aparelho.",
   "r_eyebrow": "No roteiro", "r_h2": "O que vem depois.",
-  "r_lead": "Planejado, não prometido: guia com o seu próprio cubo em 3D depois do escaneamento, e outros cubos depois do 3×3 — 2×2, pirâmide, 4×4 e 5×5.",
+  "r_lead": "Planejado, não prometido: outros cubos depois do 3×3 — 2×2, pirâmide, 4×4 e 5×5.",
   "about_title": "Sobre o Kiube – Aprenda a resolver o cubo mágico", "about_desc": "Sobre o Kiube, um app que ensina o cubo mágico 3×3 passo a passo, e o desenvolvedor por trás dele.",
   "about_h1": "Sobre o Kiube",
   "about_p": [
@@ -184,7 +184,9 @@ EXTRA = {
     ("Which languages and devices does it support?",
      "Portuguese and English, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date."),
     ("Can the camera tell me which step I am at?",
-     "Yes, in the TestFlight version. Scan my cube asks you to photograph the six faces, reads the colors on your device, tells you which step of the method your cube is at and opens that lesson. Photos are not sent or kept."),
+     "Yes, in the TestFlight version. Scan my cube asks you to photograph the six faces, reads the colors on your device, tells you which step of the method your cube is at and opens that lesson, or guides you move by move with your own cube in 3D. Photos are not sent or kept."),
+    ("Can Kiube solve my scrambled cube for me?",
+     "In the TestFlight version it can guide you: scan your cube, then follow one move at a time through the 7 steps of the beginner method, with your own cube shown in 3D. You do the moves on your real cube. If you lose track, scan again. The plans are long, because the method solves one step at a time."),
   ],
  },
  "pt": {
@@ -214,7 +216,9 @@ EXTRA = {
     ("Quais idiomas e aparelhos o Kiube suporta?",
      "Português e inglês, no iPhone e no iPad (iOS 16 ou mais recente). O Android está previsto para uma etapa posterior, sem data."),
     ("A câmera descobre em que etapa estou?",
-     "Sim, na versão do TestFlight. Em Escanear meu cubo você fotografa as seis faces, o app lê as cores no seu aparelho, diz em que etapa do método o seu cubo está e abre a lição. As fotos não são enviadas nem guardadas."),
+     "Sim, na versão do TestFlight. Em Escanear meu cubo você fotografa as seis faces, o app lê as cores no seu aparelho, diz em que etapa do método o seu cubo está e abre a lição, ou guia você movimento a movimento com o seu próprio cubo em 3D. As fotos não são enviadas nem guardadas."),
+    ("O Kiube resolve o meu cubo embaralhado?",
+     "Na versão do TestFlight ele guia você: escaneie o cubo e siga um movimento por vez pelas 7 etapas do método para iniciantes, com o seu próprio cubo em 3D. Os movimentos você faz no cubo de verdade. Se se perder, escaneie de novo. Os planos são longos, porque o método resolve uma etapa de cada vez."),
   ],
  },
 }

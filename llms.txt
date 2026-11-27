@@ -24,7 +24,8 @@
 - When does Kiube launch? There is no date yet. Kiube is in testing on TestFlight. Send an e-mail from the button on this page to be notified at launch.
 - Do I need an account? No. There is no sign-up, and your progress stays on your device.
 - Which languages and devices does it support? Portuguese and English, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date.
-- Can the camera tell me which step I am at? Yes, in the TestFlight version. Scan my cube asks you to photograph the six faces, reads the colors on your device, tells you which step of the method your cube is at and opens that lesson. Photos are not sent or kept.
+- Can the camera tell me which step I am at? Yes, in the TestFlight version. Scan my cube asks you to photograph the six faces, reads the colors on your device, tells you which step of the method your cube is at and opens that lesson, or guides you move by move with your own cube in 3D. Photos are not sent or kept.
+- Can Kiube solve my scrambled cube for me? In the TestFlight version it can guide you: scan your cube, then follow one move at a time through the 7 steps of the beginner method, with your own cube shown in 3D. You do the moves on your real cube. If you lose track, scan again. The plans are long, because the method solves one step at a time.
 
 ## Contact
 
