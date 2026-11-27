@@ -11,7 +11,7 @@ import datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://kiube.werker.com.br"
 LASTMOD = datetime.date.today().isoformat()
-UPDATED = {"en": "November 17, 2026", "pt": "17 de novembro de 2026"}
+UPDATED = {"en": "November 27, 2026", "pt": "27 de novembro de 2026"}
 
 STAGES = ["stage_1_white_cross", "stage_2_white_corners", "stage_3_middle_layer", "stage_4_yellow_cross",
           "stage_5_yellow_edges", "stage_6_corners_position", "stage_7_corners_orient"]
@@ -55,12 +55,12 @@ T = {
   "p_lead": "The developer of Kiube does not collect your data: no account, no sign-up, no data server, no tracking. Your progress stays on your device.",
   "p_cards": [("No account", "Nothing to create, nothing to sign in to."), ("Everything on your device", "Progress, badges and times never leave it."),
               ("No tracking", "No analytics in this version."), ("You are in control", "Uninstall the app and everything is gone.")],
-  "p_note": "This version has no ads. A free version with ads and a paid ad-free version are planned; if ads arrive, this policy will be updated first and consent will be asked where the law requires.",
+  "p_note": "This version has no ads. A free version with ads and a paid ad-free version are planned; if ads arrive, this policy will be updated first and consent will be asked where the law requires. The camera is used only when you scan your cube; photos are read on your device and not kept.",
   "g_eyebrow": "Get Kiube", "g_h2": "In testing on TestFlight.",
   "g_lead": "iPhone and iPad. Available in Portuguese and English.",
   "g_small": "Kiube keeps your data on your device.",
   "r_eyebrow": "On the roadmap", "r_h2": "What comes next.",
-  "r_lead": "Planned, not promised: help from the camera when you get stuck, and other puzzles after the 3×3 — 2×2, pyramid, 4×4 and 5×5.",
+  "r_lead": "Planned, not promised: guidance with your own cube in 3D after you scan it, and other puzzles after the 3×3 — 2×2, pyramid, 4×4 and 5×5.",
   "about_title": "About Kiube – Learn to solve the puzzle cube", "about_desc": "About Kiube, an app that teaches the 3×3 puzzle cube step by step, and the developer behind it.",
   "about_h1": "About Kiube",
   "about_p": [
@@ -79,7 +79,7 @@ T = {
     ("In short", "Kiube keeps your progress on your device. There is no account, and the developer does not receive your data."),
     ("What the app stores", "Your progress in the lessons (stages completed, badges and the dates you earned them, best challenge times, days in a row), your answer to “is your cube solved or scrambled”, and your language and display choices. All of it is stored only on your device."),
     ("No account, no data collection", "Kiube has no sign-up and no server that receives your information. We cannot see your progress, and nothing is sold or shared."),
-    ("Camera", "This version does not use the camera. A future version may offer camera help to recognise which step your cube is at. If it does, the plan is for the images to be processed on your device and not sent anywhere, and this policy will be updated before it ships."),
+    ("Camera", "Kiube uses the camera only when you choose Scan my cube. The photos of the six faces of your cube are read on your device to identify the sticker colors and work out which step of the method you are at. They are not sent anywhere and are not kept: the temporary file is deleted right after it is read. If you do not allow the camera, the rest of the app works normally. You can change this permission at any time in the device Settings."),
     ("Advertising and tracking", "This version has no advertising and no analytics, and does not track you. A free version with ads and a paid ad-free version are planned. If ads are added, the ad provider (for example Google AdMob) may use device identifiers under its own policy; Kiube will ask for your consent where the law requires, and this policy will be updated before that version is released."),
     ("Children", "Kiube is not directed to children under 13."),
     ("Your rights", "Because the data stays on your device, you control it: uninstall the app and everything is removed."),
@@ -122,12 +122,12 @@ T = {
   "p_lead": "O desenvolvedor do Kiube não coleta seus dados: sem conta, sem cadastro, sem servidor de dados, sem rastreamento. Seu progresso fica no seu aparelho.",
   "p_cards": [("Sem conta", "Nada para criar, nada para entrar."), ("Tudo no seu aparelho", "Progresso, medalhas e tempos nunca saem dele."),
               ("Sem rastreamento", "Nenhuma análise de uso nesta versão."), ("Você no controle", "Desinstale o app e tudo desaparece.")],
-  "p_note": "Esta versão não tem anúncios. Estão planejadas uma versão gratuita com anúncios e uma paga sem anúncios; se os anúncios chegarem, esta política será atualizada antes e o consentimento será pedido onde a lei exigir.",
+  "p_note": "Esta versão não tem anúncios. Estão planejadas uma versão gratuita com anúncios e uma paga sem anúncios; se os anúncios chegarem, esta política será atualizada antes e o consentimento será pedido onde a lei exigir. A câmera só é usada quando você escaneia o seu cubo; as fotos são lidas no seu aparelho e não são guardadas.",
   "g_eyebrow": "Baixe o Kiube", "g_h2": "Em teste no TestFlight.",
   "g_lead": "iPhone e iPad. Disponível em português e inglês.",
   "g_small": "O Kiube mantém seus dados no seu aparelho.",
   "r_eyebrow": "No roteiro", "r_h2": "O que vem depois.",
-  "r_lead": "Planejado, não prometido: ajuda da câmera quando você travar, e outros cubos depois do 3×3 — 2×2, pirâmide, 4×4 e 5×5.",
+  "r_lead": "Planejado, não prometido: guia com o seu próprio cubo em 3D depois do escaneamento, e outros cubos depois do 3×3 — 2×2, pirâmide, 4×4 e 5×5.",
   "about_title": "Sobre o Kiube – Aprenda a resolver o cubo mágico", "about_desc": "Sobre o Kiube, um app que ensina o cubo mágico 3×3 passo a passo, e o desenvolvedor por trás dele.",
   "about_h1": "Sobre o Kiube",
   "about_p": [
@@ -146,7 +146,7 @@ T = {
     ("Em resumo", "O Kiube guarda seu progresso no seu aparelho. Não existe conta, e o desenvolvedor não recebe seus dados."),
     ("O que o app guarda", "Seu progresso nas lições (etapas concluídas, medalhas e as datas em que foram conquistadas, melhores tempos dos desafios, dias seguidos), sua resposta a “seu cubo está montado ou embaralhado” e suas escolhas de idioma e de exibição. Tudo é guardado apenas no seu aparelho."),
     ("Sem conta, sem coleta de dados", "O Kiube não tem cadastro nem servidor que receba suas informações. Não conseguimos ver seu progresso, e nada é vendido ou compartilhado."),
-    ("Câmera", "Esta versão não usa a câmera. Uma versão futura poderá oferecer ajuda da câmera para reconhecer em que etapa está o seu cubo. Se isso acontecer, a intenção é que as imagens sejam processadas no seu aparelho e não sejam enviadas a lugar nenhum, e esta política será atualizada antes do lançamento."),
+    ("Câmera", "O Kiube usa a câmera apenas quando você escolhe Escanear meu cubo. As fotos das seis faces do seu cubo são lidas no seu aparelho para identificar as cores dos adesivos e descobrir em que etapa do método você está. Elas não são enviadas a lugar nenhum nem guardadas: o arquivo temporário é apagado logo depois da leitura. Se você não permitir a câmera, o restante do app funciona normalmente. Você pode mudar essa permissão a qualquer momento nos Ajustes do aparelho."),
     ("Publicidade e rastreamento", "Esta versão não tem publicidade nem análise de uso, e não rastreia você. Estão planejadas uma versão gratuita com anúncios e uma paga sem anúncios. Se anúncios forem adicionados, o provedor de anúncios (por exemplo, o Google AdMob) poderá usar identificadores do aparelho conforme a política dele; o Kiube pedirá seu consentimento onde a lei exigir, e esta política será atualizada antes do lançamento dessa versão."),
     ("Crianças", "O Kiube não é direcionado a crianças menores de 13 anos."),
     ("Seus direitos", "Como os dados ficam no seu aparelho, você os controla: desinstale o app e tudo é removido."),
@@ -183,8 +183,8 @@ EXTRA = {
      "No. There is no sign-up, and your progress stays on your device."),
     ("Which languages and devices does it support?",
      "Portuguese and English, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date."),
-    ("Will the camera help me when I get stuck?",
-     "It is planned, not available yet. The idea is to recognise which step your cube is at and show the next one."),
+    ("Can the camera tell me which step I am at?",
+     "Yes, in the TestFlight version. Scan my cube asks you to photograph the six faces, reads the colors on your device, tells you which step of the method your cube is at and opens that lesson. Photos are not sent or kept."),
   ],
  },
  "pt": {
@@ -213,8 +213,8 @@ EXTRA = {
      "Não. Não há cadastro, e o seu progresso fica no seu aparelho."),
     ("Quais idiomas e aparelhos o Kiube suporta?",
      "Português e inglês, no iPhone e no iPad (iOS 16 ou mais recente). O Android está previsto para uma etapa posterior, sem data."),
-    ("A câmera vai me ajudar quando eu travar?",
-     "Está planejado, ainda não existe. A ideia é reconhecer em que etapa está o seu cubo e mostrar a próxima."),
+    ("A câmera descobre em que etapa estou?",
+     "Sim, na versão do TestFlight. Em Escanear meu cubo você fotografa as seis faces, o app lê as cores no seu aparelho, diz em que etapa do método o seu cubo está e abre a lição. As fotos não são enviadas nem guardadas."),
   ],
  },
 }

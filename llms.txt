@@ -24,7 +24,7 @@
 - When does Kiube launch? There is no date yet. Kiube is in testing on TestFlight. Send an e-mail from the button on this page to be notified at launch.
 - Do I need an account? No. There is no sign-up, and your progress stays on your device.
 - Which languages and devices does it support? Portuguese and English, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date.
-- Will the camera help me when I get stuck? It is planned, not available yet. The idea is to recognise which step your cube is at and show the next one.
+- Can the camera tell me which step I am at? Yes, in the TestFlight version. Scan my cube asks you to photograph the six faces, reads the colors on your device, tells you which step of the method your cube is at and opens that lesson. Photos are not sent or kept.
 
 ## Contact
 
