@@ -9,6 +9,8 @@
 - [About](https://kiube.werker.com.br/about.html): the app and its developer
 - [Privacy policy](https://kiube.werker.com.br/privacy.html): no data collected, everything stays on the device
 - [Politica de privacidade](https://kiube.werker.com.br/pt/privacy.html)
+- [Home (Spanish)](https://kiube.werker.com.br/es/): version en espanol (cubo magico)
+- [Politica de privacidad](https://kiube.werker.com.br/es/privacy.html)
 
 ## The 3x3 method in 7 steps
 
@@ -24,7 +26,7 @@
 - Is Kiube free? The test version is free. A free version with ads and a paid ad-free version are planned; prices are not set yet.
 - When does Kiube launch? There is no date yet. Kiube is in testing on TestFlight. Send an e-mail from the button on this page to be notified at launch.
 - Do I need an account? No. There is no sign-up, and your progress stays on your device.
-- Which languages and devices does it support? Portuguese and English, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date.
+- Which languages and devices does it support? English, Portuguese and Spanish, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date.
 - Can the camera tell me which step I am at? Yes, in the TestFlight version. Scan my cube asks you to photograph the faces (six on a cube, four on the pyramid), reads the colors on your device, tells you which step of the method your puzzle is at and opens that lesson, or guides you move by move with your own puzzle in 3D. Photos are not sent or kept.
 - Can Kiube solve my scrambled cube for me? In the TestFlight version it can guide you: scan your cube, then follow one move at a time through the steps of the method for that puzzle (7 for the 3×3), with your own puzzle shown in 3D. You do the moves on your real cube. If you lose track, scan again. The plans are long, especially on the 4×4 and 5×5, because the method solves one step at a time.
 

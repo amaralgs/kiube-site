@@ -11,7 +11,16 @@ import datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://kiube.werker.com.br"
 LASTMOD = datetime.date.today().isoformat()
-UPDATED = {"en": "November 29, 2026", "pt": "29 de novembro de 2026"}
+UPDATED = {"en": "November 29, 2026", "pt": "29 de novembro de 2026", "es": "29 de noviembre de 2026"}
+LANGS = ("en", "pt", "es")
+HL = {"en": "en", "pt": "pt-BR", "es": "es"}
+SHORT = {"en": "EN", "pt": "PT", "es": "ES"}
+NAMES = {"en": "English", "pt": "Português", "es": "Español"}
+
+
+def lpath(lang):
+    """Folder prefix of a language: English at the root."""
+    return "" if lang == "en" else lang + "/"
 
 STAGES = ["stage_1_white_cross", "stage_2_white_corners", "stage_3_middle_layer", "stage_4_yellow_cross",
           "stage_5_yellow_edges", "stage_6_corners_position", "stage_7_corners_orient"]
@@ -23,7 +32,7 @@ T = {
  "en": {
   "html_lang": "en", "name": "Kiube",
   "title": "Kiube – Learn to solve puzzle cubes, step by step",
-  "desc": "Kiube teaches you to solve five puzzles — the 3×3, 2×2, pyramid, 4×4 and 5×5 — with clear step-by-step methods: a flat view, animated 3D moves, a camera scan of your own puzzle, badges and records. Portuguese and English. Private, no account.",
+  "desc": "Kiube teaches you to solve five puzzles — the 3×3, 2×2, pyramid, 4×4 and 5×5 — with clear step-by-step methods: a flat view, animated 3D moves, a camera scan of your own puzzle, badges and records. Portuguese, English and Spanish. Private, no account.",
   "og": "Learn to solve the cube, one move at a time.",
   "nav_features": "Features", "nav_method": "The method", "nav_privacy": "Privacy", "nav_get": "Get the app",
   "home": "Home", "about": "About", "privacy": "Privacy", "contact": "Contact", "other_lang": "Português",
@@ -42,7 +51,7 @@ T = {
     ("🎓", "Fundamentals for each puzzle", "Learn the pieces, the faces and how to read moves, written for the puzzle you hold: no centers on the 2×2, tips on the pyramid, layers on the 4×4 and 5×5."),
     ("🦉", "Prof. Kuboruja", "A mentor owl that grows and gets new accessories as you solve each kind of puzzle."),
     ("🏅", "Badges, records and cards", "Earn medals, track your records and level, and share a picture card only when you choose to."),
-    ("🌐", "Portuguese and English", "The whole app and every lesson in both languages, more to come."),
+    ("🌐", "English, Portuguese and Spanish", "The whole app and every lesson in all three languages."),
     ("🔒", "Private by default", "No account, no ads in this version, and your progress stays on your device."),
   ],
   "m_eyebrow": "The method", "m_h2": "Seven steps to solved.",
@@ -60,10 +69,10 @@ T = {
               ("No tracking", "No analytics in this version."), ("You are in control", "Uninstall the app and everything is gone.")],
   "p_note": "This version has no ads. A free version with ads and a paid ad-free version are planned; if ads arrive, this policy will be updated first and consent will be asked where the law requires. The camera is used only when you scan your cube; photos are read on your device and not kept.",
   "g_eyebrow": "Get Kiube", "g_h2": "In testing on TestFlight.",
-  "g_lead": "iPhone and iPad. Available in Portuguese and English.",
+  "g_lead": "iPhone and iPad. Available in English, Portuguese and Spanish.",
   "g_small": "Kiube keeps your data on your device.",
   "r_eyebrow": "On the roadmap", "r_h2": "What comes next.",
-  "r_lead": "Planned, not promised: an Android version, more languages and a free version with ads alongside a paid ad-free one.",
+  "r_lead": "Planned, not promised: an Android version and a free version with ads alongside a paid ad-free one.",
   "about_title": "About Kiube – Learn to solve puzzle cubes", "about_desc": "About Kiube, an app that teaches the 3×3, 2×2, pyramid, 4×4 and 5×5 puzzles step by step, and the developer behind it.",
   "about_h1": "About Kiube",
   "about_p": [
@@ -94,7 +103,7 @@ T = {
  "pt": {
   "html_lang": "pt-BR", "name": "Kiube",
   "title": "Kiube – Aprenda a resolver cubos mágicos, passo a passo",
-  "desc": "O Kiube ensina a resolver cinco cubos — o 3×3, o 2×2, a pirâmide, o 4×4 e o 5×5 — com métodos claros passo a passo: vista plana, movimentos animados em 3D, escaneamento do seu cubo pela câmera, medalhas e recordes. Em português e inglês. Privado, sem conta.",
+  "desc": "O Kiube ensina a resolver cinco cubos — o 3×3, o 2×2, a pirâmide, o 4×4 e o 5×5 — com métodos claros passo a passo: vista plana, movimentos animados em 3D, escaneamento do seu cubo pela câmera, medalhas e recordes. Em português, inglês e espanhol. Privado, sem conta.",
   "og": "Aprenda a resolver o cubo mágico, um movimento por vez.",
   "nav_features": "Recursos", "nav_method": "O método", "nav_privacy": "Privacidade", "nav_get": "Baixar o app",
   "home": "Início", "about": "Sobre", "privacy": "Privacidade", "contact": "Contato", "other_lang": "English",
@@ -113,7 +122,7 @@ T = {
     ("🎓", "Fundamentos de cada cubo", "Conheça as peças, as faces e como ler os movimentos, escritos para o cubo que você tem na mão: sem centros no 2×2, pontas na pirâmide, camadas no 4×4 e no 5×5."),
     ("🦉", "Prof. Kuboruja", "Uma coruja mentora que cresce e ganha acessórios conforme você resolve cada tipo de cubo."),
     ("🏅", "Medalhas, recordes e cartões", "Ganhe medalhas, acompanhe seus recordes e seu nível e compartilhe um cartão em imagem só quando você quiser."),
-    ("🌐", "Português e inglês", "O app inteiro e todas as lições nos dois idiomas, e mais a caminho."),
+    ("🌐", "Português, inglês e espanhol", "O app inteiro e todas as lições nos três idiomas."),
     ("🔒", "Privado por padrão", "Sem conta, sem anúncios nesta versão, e seu progresso fica no seu aparelho."),
   ],
   "m_eyebrow": "O método", "m_h2": "Sete etapas até montar.",
@@ -131,10 +140,10 @@ T = {
               ("Sem rastreamento", "Nenhuma análise de uso nesta versão."), ("Você no controle", "Desinstale o app e tudo desaparece.")],
   "p_note": "Esta versão não tem anúncios. Estão planejadas uma versão gratuita com anúncios e uma paga sem anúncios; se os anúncios chegarem, esta política será atualizada antes e o consentimento será pedido onde a lei exigir. A câmera só é usada quando você escaneia o seu cubo; as fotos são lidas no seu aparelho e não são guardadas.",
   "g_eyebrow": "Baixe o Kiube", "g_h2": "Em teste no TestFlight.",
-  "g_lead": "iPhone e iPad. Disponível em português e inglês.",
+  "g_lead": "iPhone e iPad. Disponível em português, inglês e espanhol.",
   "g_small": "O Kiube mantém seus dados no seu aparelho.",
   "r_eyebrow": "No roteiro", "r_h2": "O que vem depois.",
-  "r_lead": "Planejado, não prometido: uma versão para Android, mais idiomas e uma versão gratuita com anúncios ao lado de uma paga sem anúncios.",
+  "r_lead": "Planejado, não prometido: uma versão para Android e uma versão gratuita com anúncios ao lado de uma paga sem anúncios.",
   "about_title": "Sobre o Kiube – Aprenda a resolver cubos mágicos", "about_desc": "Sobre o Kiube, um app que ensina o 3×3, o 2×2, a pirâmide, o 4×4 e o 5×5 passo a passo, e o desenvolvedor por trás dele.",
   "about_h1": "Sobre o Kiube",
   "about_p": [
@@ -192,7 +201,7 @@ EXTRA = {
     ("Do I need an account?",
      "No. There is no sign-up, and your progress stays on your device."),
     ("Which languages and devices does it support?",
-     "Portuguese and English, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date."),
+     "English, Portuguese and Spanish, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date."),
     ("Can the camera tell me which step I am at?",
      "Yes, in the TestFlight version. Scan my cube asks you to photograph the faces (six on a cube, four on the pyramid), reads the colors on your device, tells you which step of the method your puzzle is at and opens that lesson, or guides you move by move with your own puzzle in 3D. Photos are not sent or kept."),
     ("Can Kiube solve my scrambled cube for me?",
@@ -226,7 +235,7 @@ EXTRA = {
     ("Preciso criar uma conta?",
      "Não. Não há cadastro, e o seu progresso fica no seu aparelho."),
     ("Quais idiomas e aparelhos o Kiube suporta?",
-     "Português e inglês, no iPhone e no iPad (iOS 16 ou mais recente). O Android está previsto para uma etapa posterior, sem data."),
+     "Português, inglês e espanhol, no iPhone e no iPad (iOS 16 ou mais recente). O Android está previsto para uma etapa posterior, sem data."),
     ("A câmera descobre em que etapa estou?",
      "Sim, na versão do TestFlight. Em Escanear meu cubo você fotografa as faces (seis no cubo, quatro na pirâmide), o app lê as cores no seu aparelho, diz em que etapa do método o seu cubo está e abre a lição, ou guia você movimento a movimento com o seu próprio cubo em 3D. As fotos não são enviadas nem guardadas."),
     ("O Kiube resolve o meu cubo embaralhado?",
@@ -234,6 +243,112 @@ EXTRA = {
   ],
  },
 }
+T["es"] = {
+  "html_lang": "es", "name": "Kiube",
+  "title": "Kiube – Aprende a resolver cubos mágicos, paso a paso",
+  "desc": "Kiube te enseña a resolver cinco cubos — el 3×3, el 2×2, la pirámide, el 4×4 y el 5×5 — con métodos claros paso a paso: vista plana, movimientos animados en 3D, escaneo de tu cubo con la cámara, medallas y récords. En español, portugués e inglés. Privado, sin cuenta.",
+  "og": "Aprende a resolver el cubo mágico, un movimiento a la vez.",
+  "nav_features": "Funciones", "nav_method": "El método", "nav_privacy": "Privacidad", "nav_get": "Descargar la app",
+  "home": "Inicio", "about": "Acerca de", "privacy": "Privacidad", "contact": "Contacto", "other_lang": "Español",
+  "other_lang_short": "ES",
+  "kicker": "Paso a paso · sin cuenta",
+  "h1": "Aprende el cubo. <em>Un movimiento</em> a la vez.",
+  "sub": "Kiube enseña cinco cubos: el clásico 3×3, el 2×2, la pirámide, el 4×4 y el 5×5. Sigue la vista plana, mira cada movimiento girar en 3D y gana medallas a medida que le agarres el truco.",
+  "cta_soon": "Próximamente en la App Store", "cta_read": "Leer la política de privacidad",
+  "f_eyebrow": "Funciones", "f_h2": "Claro, tranquilo, a tu ritmo.",
+  "f_lead": "Kiube muestra lo que construye cada paso, cómo giran los movimientos y te quita la presión de encima.",
+  "features": [
+    ("🧩", "Cinco cubos", "El 3×3, el 2×2, la pirámide, el 4×4 y el 5×5, cada uno con su método y sus lecciones."),
+    ("🪜", "Paso a paso", "El 3×3 tiene siete pasos, de la cruz blanca a las últimas esquinas amarillas; los otros cubos tienen sus propios caminos cortos."),
+    ("📷", "Escanea tu propio cubo", "Fotografía tu cubo y Kiube te guía movimiento a movimiento, con tus colores en 3D."),
+    ("🎞️", "Vista plana + movimientos en 3D", "Mira el estado en una cara plana y observa cada movimiento animado en un cubo 3D."),
+    ("🎓", "Fundamentos de cada cubo", "Conoce las piezas, las caras y cómo leer los movimientos, escritos para el cubo que tienes en la mano: sin centros en el 2×2, puntas en la pirámide, capas en el 4×4 y el 5×5."),
+    ("🦉", "Prof. Kuboruja", "Un búho mentor que crece y gana accesorios a medida que resuelves cada tipo de cubo."),
+    ("🏅", "Medallas, récords y tarjetas", "Gana medallas, sigue tus récords y tu nivel, y comparte una tarjeta en imagen solo cuando tú quieras."),
+    ("🌐", "Español, portugués e inglés", "Toda la app y todas las lecciones en los tres idiomas."),
+    ("🔒", "Privado por defecto", "Sin cuenta, sin anuncios en esta versión, y tu progreso se queda en tu dispositivo."),
+  ],
+  "m_eyebrow": "El método", "m_h2": "Siete pasos hasta armarlo.",
+  "m_lead": "El método del 3×3: por capas, para que quien empieza lo siga sin memorizar todo de una vez.",
+  "stages": ["Cruz blanca", "Esquinas blancas", "Capa del medio", "Cruz amarilla", "Aristas amarillas", "Colocar las esquinas", "Orientar las esquinas"],
+  "stage_word": "Paso",
+  "n_eyebrow": "Aprende el lenguaje de los movimientos", "n_h2": "Movimientos que sabes leer.",
+  "n_lead": "Cada movimiento es el giro de una cara. Kiube te los enseña con animaciones antes de usarlos, y una secuencia como esta deja de parecer código:",
+  "n_moves": ["R", "U", "R'", "U'"], "n_caption": "Derecha, Arriba, Derecha de vuelta, Arriba de vuelta: una de las primeras secuencias que aprenderás.",
+  "b_eyebrow": "Sigue adelante", "b_h2": "Medallas que vale la pena coleccionar.",
+  "b_lead": "Una por cada paso, más racha de días, desafíos, los fundamentos y la primera resolución de cada cubo.",
+  "p_eyebrow": "Privacidad", "p_h2": "No recopilamos ninguna información tuya.",
+  "p_lead": "El desarrollador de Kiube no recopila tus datos: sin cuenta, sin registro, sin servidor de datos, sin rastreo. Tu progreso se queda en tu dispositivo.",
+  "p_cards": [("Sin cuenta", "Nada que crear, nada para iniciar sesión."), ("Todo en tu dispositivo", "El progreso, las medallas y los tiempos nunca salen de él."),
+              ("Sin rastreo", "Sin analíticas de uso en esta versión."), ("Tú tienes el control", "Desinstala la app y todo desaparece.")],
+  "p_note": "Esta versión no tiene anuncios. Están planeadas una versión gratuita con anuncios y una de pago sin anuncios; si llegan los anuncios, esta política se actualizará antes y se pedirá tu consentimiento donde la ley lo exija. La cámara solo se usa cuando escaneas tu cubo; las fotos se leen en tu dispositivo y no se guardan.",
+  "g_eyebrow": "Descarga Kiube", "g_h2": "En pruebas en TestFlight.",
+  "g_lead": "iPhone y iPad. Disponible en español, portugués e inglés.",
+  "g_small": "Kiube guarda tus datos en tu dispositivo.",
+  "r_eyebrow": "En la hoja de ruta", "r_h2": "Lo que viene después.",
+  "r_lead": "Planeado, no prometido: una versión para Android y una versión gratuita con anuncios junto a una de pago sin anuncios.",
+  "about_title": "Acerca de Kiube – Aprende a resolver cubos mágicos", "about_desc": "Acerca de Kiube, una app que enseña el 3×3, el 2×2, la pirámide, el 4×4 y el 5×5 paso a paso, y del desarrollador detrás de ella.",
+  "about_h1": "Acerca de Kiube",
+  "about_p": [
+    "Kiube es una app que te enseña a resolver cubos mágicos, paso a paso: el clásico 3×3, el 2×2, la pirámide, el 4×4 y el 5×5. Nació de una frustración simple: la mayoría de los tutoriales muestran una lista larga de movimientos sin explicar qué intenta construir cada paso.",
+    "Las lecciones del 3×3 usan un método claro en siete pasos. Cada uno muestra una vista plana del cubo con el estado que quieres lograr, y un cubo 3D que anima cada movimiento. Los otros cubos tienen sus propios caminos, y todos empiezan con un capítulo corto de Fundamentos sobre sus piezas, sus caras y cómo leer los movimientos. También puedes escanear tu propio cubo con la cámara y ser guiado movimiento a movimiento.",
+    "En el camino ganas medallas, récords y nivel, conoces al Prof. Kuboruja, el búho que evoluciona a medida que resuelves más cubos, y puedes aceptar desafíos sorpresa con tiempo, de fácil a difícil.",
+    "Kiube funciona en tu dispositivo. Tu progreso se queda contigo.",
+  ],
+  "about_dev_h": "El desarrollador", "about_dev_p": "Kiube es una app independiente hecha por Gilberto Amaral.",
+  "about_contact_h": "Contacto", "about_more_h": "Más",
+  "priv_title": "Kiube – Política de Privacidad", "priv_h1": "Kiube – Política de Privacidad",
+  "priv_meta": "Última actualización: {d} · Desarrollador: Gilberto Amaral · Borrador, pendiente de revisión jurídica",
+  "promise_h": "El desarrollador no recopila ninguna información sobre ti.",
+  "promise_p": "Sin cuenta, sin servidor de datos, sin rastreo. Todo se queda en tu dispositivo.",
+  "priv": [
+    ("En resumen", "Kiube guarda tu progreso en tu dispositivo. No existe cuenta, y el desarrollador no recibe tus datos."),
+    ("Qué guarda la app", "Tu progreso en las lecciones (pasos completados, medallas y las fechas en que las lograste, mejores tiempos de los desafíos, días seguidos, tus récords, medallas y nivel), tu respuesta a “tu cubo está armado o desordenado”, tus elecciones de idioma y de visualización y el cubo que estás resolviendo: los colores de los stickers de tu cubo (54 en el 3×3, más o menos en los otros) y la página de la guía paso a paso en la que te quedaste, para continuar después. Al terminar la guía o escanear un cubo nuevo, el cubo guardado se reemplaza o se elimina. Todo se guarda solo en tu dispositivo."),
+    ("Sin cuenta, sin recopilación de datos", "Kiube no tiene registro ni servidor que reciba tu información. No podemos ver tu progreso, y nada se vende ni se comparte."),
+    ("Cámara", "Kiube usa la cámara solo cuando eliges Escanear mi cubo. Las fotos de las caras de tu cubo se leen en tu dispositivo para identificar los colores de los stickers y averiguar en qué paso del método estás. No se envían a ningún lugar ni se guardan: el archivo temporal se borra justo después de leerlo. Si una foto no funciona, también puedes armar una cara a mano; solo se usan los colores resultantes. Si no permites la cámara, el resto de la app funciona con normalidad. Puedes cambiar este permiso en cualquier momento en los Ajustes del dispositivo."),
+    ("Compartir", "Kiube puede crear una tarjeta en imagen de una medalla, de un récord o de tu nivel. No se comparte nada si no tocas Compartir: la tarjeta se crea en tu dispositivo y se entrega a la hoja de compartir de iOS, y tú eliges adónde va. La tarjeta no tiene nombre, cuenta ni enlace, y el archivo temporal se borra justo después. El propio Kiube nunca la envía a ningún lugar."),
+    ("Publicidad y rastreo", "Esta versión no tiene publicidad ni analíticas de uso, y no te rastrea. Están planeadas una versión gratuita con anuncios y una de pago sin anuncios. Si se agregan anuncios, el proveedor de anuncios (por ejemplo, Google AdMob) podrá usar identificadores del dispositivo según su propia política; Kiube pedirá tu consentimiento donde la ley lo exija, y esta política se actualizará antes del lanzamiento de esa versión."),
+    ("Niños", "Kiube no está dirigido a menores de 13 años."),
+    ("Tus derechos", "Como los datos se quedan en tu dispositivo, tú los controlas: desinstala la app y todo se elimina."),
+    ("Cambios", "Si esta política cambia, se actualizará la fecha de arriba."),
+    ("Contacto", "Preguntas: contato@amaral.pro"),
+  ],
+}
+EXTRA["es"] = {
+  "nav_faq": "Preguntas",
+  "skip": "Ir al contenido",
+  "cta_notify": "Avísame en el lanzamiento",
+  "notify_subject": "Avísame del lanzamiento de Kiube",
+  "pause": "Pausar animación", "resume": "Reanudar animación",
+  "share_alt": "Kiube: un cubo mágico 3×3 colorido y el texto Aprende el cubo. Un movimiento a la vez.",
+  "faq_eyebrow": "Preguntas frecuentes", "faq_h2": "Respuestas rápidas.",
+  "faq_lead": "Las dudas más comunes antes de probar Kiube.",
+  "faq": [
+    ("¿Qué cubos enseña Kiube?",
+     "Cinco: el clásico 3×3, el 2×2, la pirámide (Pyraminx), el 4×4 y el 5×5. Cada uno tiene su capítulo de Fundamentos, sus lecciones y su guía. El 4×4 y el 5×5 se resuelven reduciéndolos a un 3×3: centros, luego pares de aristas, luego el método del 3×3."),
+    ("¿Cómo enseña Kiube a resolver el cubo mágico 3×3?",
+     "Kiube usa un método para principiantes, por capas, en 7 pasos: la cruz blanca, las esquinas blancas, la capa del medio, la cruz amarilla, las aristas amarillas, colocar las esquinas y orientar las esquinas. Cada paso muestra una vista plana del estado que quieres lograr y un cubo 3D que anima cada movimiento."),
+    ("¿Necesito un cubo de verdad?",
+     "Para practicar, sí: un cubo común del tipo que quieres aprender. Kiube muestra lo que construye cada paso y cómo gira cada movimiento, pero los movimientos se aprenden con el cubo en las manos."),
+    ("¿Para qué edad es Kiube?",
+     "Kiube está hecho para adolescentes y adultos. No está dirigido a menores de 13 años."),
+    ("¿Cuánto tiempo toma aprender?",
+     "Depende de cada persona. Kiube divide el método en 7 pasos pequeños, sin plazo, para que pares y vuelvas desde donde estabas."),
+    ("¿Kiube es gratis?",
+     "La versión de prueba es gratuita. Están planeadas una versión gratuita con anuncios y una de pago sin anuncios; los precios aún no están definidos."),
+    ("¿Cuándo se lanzará Kiube?",
+     "Todavía no hay fecha. Kiube está en pruebas en TestFlight. Envía un correo con el botón de esta página para que te avisemos en el lanzamiento."),
+    ("¿Necesito crear una cuenta?",
+     "No. No hay registro, y tu progreso se queda en tu dispositivo."),
+    ("¿Qué idiomas y dispositivos soporta?",
+     "Español, portugués e inglés, en iPhone y iPad (iOS 16 o más reciente). Android está previsto para una etapa posterior, sin fecha."),
+    ("¿La cámara descubre en qué paso estoy?",
+     "Sí, en la versión de TestFlight. En Escanear mi cubo fotografías las caras (seis en el cubo, cuatro en la pirámide), la app lee los colores en tu dispositivo, te dice en qué paso del método está tu cubo y abre la lección, o te guía movimiento a movimiento con tu propio cubo en 3D. Las fotos no se envían ni se guardan."),
+    ("¿Kiube resuelve mi cubo desordenado?",
+     "En la versión de TestFlight te guía: escanea tu cubo y sigue un movimiento a la vez por los pasos del método de cada cubo (7 en el 3×3), con tu propio cubo en 3D. Los movimientos los haces en el cubo de verdad. Si te pierdes, escanea de nuevo. Los planes son largos, sobre todo en el 4×4 y el 5×5, porque el método resuelve un paso a la vez."),
+  ],
+}
+
 for _l in EXTRA:
     T[_l].update(EXTRA[_l])
 
@@ -241,17 +356,18 @@ PAGES = {"index": "index.html", "about": "about.html", "privacy": "privacy.html"
 
 
 def urls(lang, page):
-    """(path-for-this-lang, en-url, pt-url) for a page key."""
+    """(own path, {lang: absolute url}) for a page key."""
     f = PAGES[page]
-    path_en = "" if page == "index" else f
-    path_pt = "pt/" + ("" if page == "index" else f)
-    return (path_en if lang == "en" else path_pt), f"{BASE}/{path_en}", f"{BASE}/{path_pt}"
+    sub = "" if page == "index" else f
+    allu = {l: f"{BASE}/{lpath(l)}{sub}" for l in LANGS}
+    return lpath(lang) + sub, allu
 
 
 def head(lang, page, title, desc):
     t = T[lang]
-    own, en, pt = urls(lang, page)
-    canon = en if lang == "en" else pt
+    own, allu = urls(lang, page)
+    canon = allu[lang]
+    en = allu["en"]
     pre = "" if lang == "en" else "../"
     ld = ""
     if page == "index":
@@ -260,7 +376,7 @@ def head(lang, page, title, desc):
             "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kiube",
             "url": page_url, "image": f"{BASE}/icon.png",
             "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, iPadOS",
-            "description": t["desc"], "inLanguage": ["en", "pt-BR"], "isAccessibleForFree": True,
+            "description": t["desc"], "inLanguage": ["en", "pt-BR", "es"], "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL",
                        "availability": "https://schema.org/PreOrder"},
             "author": {"@type": "Person", "name": "Gilberto Amaral"},
@@ -272,7 +388,8 @@ def head(lang, page, title, desc):
         }
         ld = "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n'
                      for o in (app, faq))
-    share = f"{BASE}/assets/share-{lang}.png"
+    share = f"{BASE}/assets/share-{lang if lang != 'es' else 'en'}.png"
+    alts = "\n".join(f'<link rel="alternate" hreflang="{HL[l]}" href="{allu[l]}">' for l in LANGS)
     return f'''<!doctype html>
 <html lang="{t['html_lang']}">
 <head>
@@ -283,8 +400,7 @@ def head(lang, page, title, desc):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="en" href="{en}">
-<link rel="alternate" hreflang="pt-BR" href="{pt}">
+{alts}
 <link rel="alternate" hreflang="x-default" href="{en}">
 <link rel="icon" href="{pre}icon.png">
 <link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
@@ -307,12 +423,23 @@ def head(lang, page, title, desc):
 '''
 
 
+def langlinks(lang, page, short):
+    """Links to the page in the other languages."""
+    out = []
+    for l in LANGS:
+        if l == lang:
+            continue
+        rel = ("" if lang == "en" else "../") + lpath(l) + PAGES[page]
+        rel = rel.replace("index.html", "") or "./"
+        txt = SHORT[l] if short else NAMES[l]
+        cls = ' class="lang"' if short else ""
+        out.append(f'<a{cls} href="{rel}" hreflang="{HL[l]}" lang="{HL[l]}">{txt}</a>')
+    return "\n    ".join(out)
+
+
 def topbar(lang, page, full):
     t = T[lang]
     pre = "" if lang == "en" else "../"
-    other = "pt/" + PAGES[page] if lang == "en" else "../" + PAGES[page]
-    other = other.replace("index.html", "")
-    other_lang = "pt-BR" if lang == "en" else "en"
     nav = (f'<a class="hide-sm" href="#features">{t["nav_features"]}</a>'
            f'<a class="hide-sm" href="#method">{t["nav_method"]}</a>'
            f'<a class="hide-sm" href="#faq">{t["nav_faq"]}</a>'
@@ -323,7 +450,7 @@ def topbar(lang, page, full):
   <a class="brand" href="{home}"><img src="{pre}icon.png" alt="" width="28" height="28">Kiube</a>
   <nav aria-label="Main">
     {nav}
-    <a class="lang" href="{other}" hreflang="{other_lang}" lang="{other_lang}">{t['other_lang_short']}</a>
+    {langlinks(lang, page, short=True)}
   </nav>
 </div></header>
 '''
@@ -331,15 +458,12 @@ def topbar(lang, page, full):
 
 def footer(lang, page):
     t = T[lang]
-    other = "pt/" + PAGES[page] if lang == "en" else "../" + PAGES[page]
-    other = other.replace("index.html", "")
-    other_lang = "pt-BR" if lang == "en" else "en"
     return f'''<footer><div class="wrap">
   <span class="grow">© 2026 Gilberto Amaral</span>
   <a href="about.html">{t['about']}</a>
   <a href="privacy.html">{t['privacy']}</a>
   <a href="mailto:contato@amaral.pro">{t['contact']}</a>
-  <a href="{other}" hreflang="{other_lang}" lang="{other_lang}">{t['other_lang']}</a>
+  {langlinks(lang, page, short=False)}
 </div></footer>
 </body>
 </html>
@@ -512,14 +636,12 @@ def privacy(lang):
 def sitemap():
     rows = []
     for page in PAGES:
-        for lang in ("en", "pt"):
-            own, en, pt = urls(lang, page)
-            loc = en if lang == "en" else pt
-            rows.append(f'  <url><loc>{loc}</loc><lastmod>{LASTMOD}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
-                        f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{pt}"/></url>')
+        for lang in LANGS:
+            own, allu = urls(lang, page)
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HL[l]}" href="{allu[l]}"/>' for l in LANGS)
+            rows.append(f'  <url><loc>{allu[lang]}</loc><lastmod>{LASTMOD}</lastmod>{alts}</url>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
-
 
 
 def llms_txt():
@@ -536,6 +658,8 @@ def llms_txt():
 - [About]({BASE}/about.html): the app and its developer
 - [Privacy policy]({BASE}/privacy.html): no data collected, everything stays on the device
 - [Politica de privacidade]({BASE}/pt/privacy.html)
+- [Home (Spanish)]({BASE}/es/): version en espanol (cubo magico)
+- [Politica de privacidad]({BASE}/es/privacy.html)
 
 ## The 3x3 method in 7 steps
 
@@ -552,8 +676,8 @@ contato@amaral.pro (developer: Gilberto Amaral)
 
 
 def main():
-    for lang in ("en", "pt"):
-        d = ROOT if lang == "en" else ROOT / "pt"
+    for lang in LANGS:
+        d = ROOT if lang == "en" else ROOT / lang
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(index(lang))
         (d / "about.html").write_text(about(lang))
