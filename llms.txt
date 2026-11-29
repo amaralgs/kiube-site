@@ -1,6 +1,6 @@
 # Kiube
 
-> Kiube is an iPhone and iPad app that teaches how to solve the classic 3x3 puzzle cube ("cubo magico" in Portuguese) with a clear 7-step beginner method, a flat view of the cube and animated 3D moves. Available in Portuguese and English. No account. Currently in testing on TestFlight; not yet on the App Store.
+> Kiube is an iPhone and iPad app that teaches how to solve five puzzles (3x3, 2x2, pyramid, 4x4 and 5x5; "cubo magico" in Portuguese) with clear step-by-step methods (7 steps for the 3x3), a flat view and animated 3D moves, plus a camera scan of your own puzzle. Available in Portuguese and English. No account. Currently in testing on TestFlight; not yet on the App Store.
 
 ## Pages
 
@@ -10,22 +10,23 @@
 - [Privacy policy](https://kiube.werker.com.br/privacy.html): no data collected, everything stays on the device
 - [Politica de privacidade](https://kiube.werker.com.br/pt/privacy.html)
 
-## The method in 7 steps
+## The 3x3 method in 7 steps
 
 1. White cross  2. White corners  3. Middle layer  4. Yellow cross  5. Yellow edges  6. Position the yellow corners  7. Orient the yellow corners
 
 ## Frequently asked questions
 
+- Which puzzles does Kiube teach? Five: the classic 3×3, the 2×2, the pyramid (Pyraminx), the 4×4 and the 5×5. Each has its own Fundamentals chapter, lessons and guide. The 4×4 and 5×5 are solved by reducing them to a 3×3: centers, then edge pairs, then the 3×3 method.
 - How does Kiube teach you to solve the 3×3 puzzle cube? Kiube uses a layer-by-layer beginner method in 7 steps: the white cross, the white corners, the middle layer, the yellow cross, the yellow edges, positioning the corners and orienting the corners. Each step shows a flat view of the state you want and a 3D cube that animates every move.
-- Do I need a physical cube? To practice, yes: a standard 3×3 puzzle cube. Kiube shows what each step builds and how every move turns, but the moves are learned in your hands.
+- Do I need a physical puzzle? To practice, yes: a standard puzzle of the kind you want to learn. Kiube shows what each step builds and how every move turns, but the moves are learned in your hands.
 - What age is Kiube for? Kiube is made for teenagers and adults. It is not directed to children under 13.
 - How long does it take to learn? It depends on the person. Kiube splits the method into 7 small steps with no deadline, so you can stop and come back to the step where you were.
 - Is Kiube free? The test version is free. A free version with ads and a paid ad-free version are planned; prices are not set yet.
 - When does Kiube launch? There is no date yet. Kiube is in testing on TestFlight. Send an e-mail from the button on this page to be notified at launch.
 - Do I need an account? No. There is no sign-up, and your progress stays on your device.
 - Which languages and devices does it support? Portuguese and English, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date.
-- Can the camera tell me which step I am at? Yes, in the TestFlight version. Scan my cube asks you to photograph the six faces, reads the colors on your device, tells you which step of the method your cube is at and opens that lesson, or guides you move by move with your own cube in 3D. Photos are not sent or kept.
-- Can Kiube solve my scrambled cube for me? In the TestFlight version it can guide you: scan your cube, then follow one move at a time through the 7 steps of the beginner method, with your own cube shown in 3D. You do the moves on your real cube. If you lose track, scan again. The plans are long, because the method solves one step at a time.
+- Can the camera tell me which step I am at? Yes, in the TestFlight version. Scan my cube asks you to photograph the faces (six on a cube, four on the pyramid), reads the colors on your device, tells you which step of the method your puzzle is at and opens that lesson, or guides you move by move with your own puzzle in 3D. Photos are not sent or kept.
+- Can Kiube solve my scrambled cube for me? In the TestFlight version it can guide you: scan your cube, then follow one move at a time through the steps of the method for that puzzle (7 for the 3×3), with your own puzzle shown in 3D. You do the moves on your real cube. If you lose track, scan again. The plans are long, especially on the 4×4 and 5×5, because the method solves one step at a time.
 
 ## Contact
 
