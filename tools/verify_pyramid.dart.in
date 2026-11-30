@@ -1,0 +1,192 @@
+// Template: tools/verify_guides.py replaces __APP__ with the path of the Kiube app and runs it with
+// "dart run". It plays the pyramid method of the guide (centers, base edges with the table of the guide,
+// top edges, tips) on random scrambles using the app's own engine (read only; the app is not modified).
+import 'dart:math';
+import 'file://__APP__/lib/engine/pyraminx.dart';
+import 'file://__APP__/lib/engine/cube_state.dart' show CubeColor;
+import 'file://__APP__/lib/method/pyra_formulas.dart';
+
+final base = [PyraVertex.L, PyraVertex.R, PyraVertex.B];
+int slotIdx(String n) => pyraEdgeNames.indexOf(n);
+final solvedF = PyraState.solved().facelets;
+
+PyraState st = PyraState.solved();
+List<String> log = [];
+void doAlg(String alg) {
+  log.add(alg);
+  st = st.applyAll(parsePyraAlgorithm(alg));
+}
+
+// role mapping
+PyraVertex roleToPhys(String r, int k) {
+  const idx = {'L': 0, 'R': 1, 'B': 2};
+  return base[(idx[r]! + k) % 3];
+}
+String physToRole(PyraVertex v, int k) {
+  for (final r in ['L', 'R', 'B']) {
+    if (roleToPhys(r, k) == v) return r;
+  }
+  return 'U';
+}
+String mapAlg(String alg, int k) => alg.split(' ').map((t) {
+  final l = t[0];
+  final rest = t.substring(1);
+  if (l == 'U') return t;
+  return roleToPhys(l, k).name + rest;
+}).join(' ');
+void doRole(String alg, int k) => doAlg(mapAlg(alg, k));
+
+List<CubeColor> col(int slot) =>
+    [for (final i in pyraEdgeSlots[slot].stickers) st.facelets[i]];
+bool slotOk(int s) {
+  final stk = pyraEdgeSlots[s].stickers;
+  return stk.every((i) => st.facelets[i] == solvedF[i]);
+}
+// where is the piece whose home is slot h
+int locate(int h) {
+  final hs = pyraEdgeSlots[h].stickers;
+  final want = {solvedF[hs[0]], solvedF[hs[1]]};
+  for (var k = 0; k < 6; k++) {
+    final c = col(k);
+    if ({c[0], c[1]}.length == 2 && want.containsAll(c)) return k;
+  }
+  throw StateError('piece lost');
+}
+bool centerOk(PyraVertex v) {
+  for (final p in pyraPieces) {
+    if (p.kind == PyraPieceKind.center && p.vertices.first == v) {
+      return p.stickers.every((i) => st.facelets[i] == solvedF[i]);
+    }
+  }
+  return false;
+}
+bool tipOk(PyraVertex v) {
+  for (final p in pyraPieces) {
+    if (p.kind == PyraPieceKind.tip && p.vertices.first == v) {
+      return p.stickers.every((i) => st.facelets[i] == solvedF[i]);
+    }
+  }
+  return false;
+}
+
+const tableUB = {'opL': "U B U' B'", 'opR': "R' U R U'"};
+const tableUL = {'opR': "B U B' U'", 'opB': "R' U' R U"};
+const tableUR = {'opB': "B U' B' U", 'opL': "U R' U' R"};
+
+final stats = <String, int>{};
+void note(String k, int v) { if ((stats[k] ?? 0) < v) stats[k] = v; }
+
+void solve() {
+  // centers
+  for (final v in PyraVertex.values) {
+    var n = 0;
+    while (!centerOk(v)) { doAlg(v.name); n++; if (n > 2) throw 'center'; }
+  }
+  // base edges
+  final baseSlots = ['LR', 'LB', 'RB'];
+  var guard = 0;
+  var steps = 0;
+  while (!baseSlots.every((n) => slotOk(slotIdx(n)))) {
+    if (++guard > 40) throw 'base loop ${log.length}';
+    final S = baseSlots.firstWhere((n) => !slotOk(slotIdx(n)));
+    final K = locate(slotIdx(S));
+    final Kname = pyraEdgeNames[K];
+    final isBase = !Kname.contains('U');
+    // role rotation so that a given slot is role RB
+    int rotFor(String slot) {
+      for (var k = 0; k < 3; k++) {
+        final a = roleToPhys('R', k).name, b = roleToPhys('B', k).name;
+        final nm = ([a, b]..sort((x, y) => 'ULRB'.indexOf(x) - 'ULRB'.indexOf(y))).join();
+        if (nm == slot) return k;
+      }
+      throw 'rot';
+    }
+    steps++;
+    if (isBase) {
+      // send it up: its slot plays RB; "U B U' B'" takes RB -> UL
+      final k = rotFor(Kname);
+      doRole("U B U' B'", k);
+      continue;
+    }
+    final k = rotFor(S);
+    // role slot of K
+    final verts = pyraEdgeSlots[K].vertices;
+    final roleNames = [for (final v in verts) physToRole(v, k)]..sort((a, b) => 'ULRB'.indexOf(a) - 'ULRB'.indexOf(b));
+    final rslot = roleNames.join(); // UL, UR or UB (role)
+    // which face carries the base colour (yellow)?
+    final stk = pyraEdgeSlots[K].stickers;
+    final yellow = pyraFaceColors[0];
+    final yi = st.facelets[stk[0]] == yellow ? stk[0] : stk[1];
+    final physFace = PyraVertex.values[yi ~/ 9]; // face opposite this vertex
+    final roleFace = 'op${physToRole(physFace, k)}';
+    final table = {'UL': tableUL, 'UR': tableUR, 'UB': tableUB}[rslot]!;
+    final alg = table[roleFace];
+    if (alg == null) throw 'no entry $rslot $roleFace';
+    doRole(alg, k);
+    if (!slotOk(slotIdx(S))) throw 'insertion failed $S $rslot $roleFace $alg';
+  }
+  note('base steps', steps);
+  // top edges: positions
+  final top = ['UL', 'UR', 'UB'];
+  bool inHome(String s) => locate(slotIdx(s)) == slotIdx(s) || true;
+  var n = 0;
+  while (!top.every((s) => locate(slotIdx(s)) == slotIdx(s))) {
+    doAlg("R B U B' U' R'");
+    n++;
+    if (n > 2) throw 'top cycle';
+  }
+  note('top cycles', n);
+  // flips
+  final flipped = [for (final s in top) if (!slotOk(slotIdx(s))) s];
+  note('flipped', flipped.length);
+  if (flipped.length == 2) {
+    // pair -> hold: formula flips role UR and UB; rotate hold so the two are UR,UB
+    // physical pairs: choose k such that {role UR, role UB} = those two
+    var done = false;
+    for (var k = 0; k < 3 && !done; k++) {
+      final a = roleToPhys('R', k).name, b = roleToPhys('B', k).name;
+      final pair = {'U$a', 'U$b'};
+      final nm = {for (final f in flipped) f};
+      final norm = pair.map((p) => ([p[0], p[1]]..sort((x, y) => 'ULRB'.indexOf(x) - 'ULRB'.indexOf(y))).join()).toSet();
+      if (norm.containsAll(nm) && nm.containsAll(norm)) {
+        doRole("U R U' B U' B' U R'", k);
+        done = true;
+      }
+    }
+    if (!done) throw 'flip pair $flipped';
+  } else if (flipped.isNotEmpty) {
+    throw 'flipped count ${flipped.length}';
+  }
+  // tips
+  for (final v in PyraVertex.values) {
+    var t = 0;
+    while (!tipOk(v)) { doAlg(v.name.toLowerCase()); t++; if (t > 2) throw 'tip'; }
+  }
+  if (!st.isSolved) {
+    throw 'not solved: ${[for (final s in pyraEdgeNames) slotOk(slotIdx(s))]}';
+  }
+}
+
+void main(List<String> args) {
+  final rng = Random(5);
+  final N = args.isEmpty ? 2000 : int.parse(args[0]);
+  var fails = 0;
+  for (var t = 0; t < N; t++) {
+    var s = PyraState.solved();
+    final moves = <String>[];
+    for (var i = 0; i < 25; i++) {
+      final v = 'ULRB'[rng.nextInt(4)];
+      final tip = rng.nextInt(3) == 0;
+      moves.add((tip ? v.toLowerCase() : v) + (rng.nextBool() ? "'" : ''));
+    }
+    st = PyraState.solved().applyAll(parsePyraAlgorithm(moves.join(' ')));
+    log = [];
+    try {
+      solve();
+    } catch (e) {
+      fails++;
+      if (fails < 5) print('FAIL $e  scramble=${moves.join(' ')}');
+    }
+  }
+  print('pyramid: $N scrambles, $fails failures; max: $stats');
+}

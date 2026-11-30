@@ -1,0 +1,15 @@
+// Template: tools/verify_guides.py replaces __APP__ with the path of the Kiube app. Reads lines "<size>|<moves>"
+// from stdin and prints the facelets after the moves, using the app's engine (read only).
+import 'dart:io';
+import 'file://__APP__/lib/engine/cube_state.dart';
+import 'file://__APP__/lib/engine/move.dart';
+
+const L = {CubeColor.yellow: 'Y', CubeColor.white: 'W', CubeColor.green: 'G', CubeColor.blue: 'B', CubeColor.orange: 'O', CubeColor.red: 'R'};
+void main() {
+  String? line;
+  while ((line = stdin.readLineSync()) != null) {
+    final p = line!.split('|');
+    final s = CubeState.solved(size: int.parse(p[0])).applyAll(parseAlgorithm(p[1]));
+    print(s.facelets.map((c) => L[c]).join());
+  }
+}
