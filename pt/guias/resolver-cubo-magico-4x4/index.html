@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f24">
+<title>Como resolver o cubo mágico 4×4: método de redução</title>
+<meta name="description" content="Resolva o cubo mágico 4×4 por redução: monte os centros, emparelhe as arestas, resolva como um 3×3 e corrija a paridade. Fórmulas explicadas.">
+<link rel="canonical" href="https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/">
+<link rel="alternate" hreflang="en" href="https://kiube.werker.com.br/guides/solve-4x4-puzzle-cube/">
+<link rel="alternate" hreflang="pt-BR" href="https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/">
+<link rel="alternate" hreflang="es" href="https://kiube.werker.com.br/es/guias/resolver-cubo-magico-4x4/">
+<link rel="alternate" hreflang="x-default" href="https://kiube.werker.com.br/guides/solve-4x4-puzzle-cube/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Kiube">
+<meta property="og:url" content="https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como resolver o cubo mágico 4×4: método de redução">
+<meta property="og:description" content="Resolva o cubo mágico 4×4 por redução: monte os centros, emparelhe as arestas, resolva como um 3×3 e corrija a paridade. Fórmulas explicadas.">
+<meta property="og:image" content="https://kiube.werker.com.br/assets/share-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kiube: um cubo mágico 3×3 colorido e o texto Aprenda o cubo. Um movimento por vez.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Como resolver o cubo mágico 4×4: método de redução">
+<meta name="twitter:description" content="Resolva o cubo mágico 4×4 por redução: monte os centros, emparelhe as arestas, resolva como um 3×3 e corrija a paridade. Fórmulas explicadas.">
+<meta name="twitter:image" content="https://kiube.werker.com.br/assets/share-pt.png">
+<meta name="twitter:image:alt" content="Kiube: um cubo mágico 3×3 colorido e o texto Aprenda o cubo. Um movimento por vez.">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "name": "Como resolver o cubo mágico 4×4 por redução", "description": "Resolva o cubo mágico 4×4 por redução: monte os centros, emparelhe as arestas, resolva como um 3×3 e corrija a paridade. Fórmulas explicadas.", "inLanguage": "pt-BR", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "Gilberto Amaral"}, "publisher": {"@type": "Organization", "name": "Kiube", "url": "https://kiube.werker.com.br/", "logo": {"@type": "ImageObject", "url": "https://kiube.werker.com.br/icon.png"}}, "mainEntityOfPage": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/", "image": "https://kiube.werker.com.br/icon.png", "@type": "HowTo", "step": [{"@type": "HowToStep", "position": 1, "name": "Estágio 1: os centros", "text": "Objetivo: juntar, em cada face, as quatro peças de centro de uma cor. Arestas e cantos ficam como estão; nesta fase podem estar uma bagunça.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/#estagio-1-centros"}, {"@type": "HowToStep", "position": 2, "name": "Estágio 2: emparelhar as arestas", "text": "Objetivo: emparelhar todas as arestas: as duas alas de cada aresta precisam mostrar as mesmas duas cores, do mesmo jeito. Os centros que você terminou não podem se desfazer.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/#estagio-2-arestas"}, {"@type": "HowToStep", "position": 3, "name": "Estágio 3: paridade", "text": "Objetivo: conferir se o cubo reduzido é um 3×3 possível e, se não for, corrigir. No 4×4 as fatias internas giram duas alas ao mesmo tempo, e isso pode deixar uma situação que um 3×3 de verdade nunca tem. Você não enxerga isso antes de resolver; descobre pelos sintomas no próximo estágio.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/#estagio-3-paridade"}, {"@type": "HowToStep", "position": 4, "name": "Estágio 4: terminar como um 3×3", "text": "Objetivo: com centros e arestas prontos, o cubo é um 3×3 com peças grandes. Resolva-o com os sete passos do guia do 3×3, girando só as faces de fora. Os giros de fora fazem no cubo reduzido exatamente o que fazem num 3×3, então os centros e as arestas não se desfazem.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/#estagio-4-tres-por-tres"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://kiube.werker.com.br/pt/"}, {"@type": "ListItem", "position": 2, "name": "Guias", "item": "https://kiube.werker.com.br/pt/guias/"}, {"@type": "ListItem", "position": 3, "name": "Resolver o 4×4", "item": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="topbar"><div class="in">
+  <a class="brand" href="/pt/"><img src="/icon.png" alt="" width="28" height="28">Kiube</a>
+  <nav aria-label="Main">
+    <a href="/pt/guias/">Guias</a>
+    <a class="lang" href="/guides/solve-4x4-puzzle-cube/" hreflang="en" lang="en">EN</a>
+    <a class="lang" href="/es/guias/resolver-cubo-magico-4x4/" hreflang="es" lang="es">ES</a>
+  </nav>
+</div></header>
+<main class="page guide" id="main">
+<article>
+<nav class="crumbs" aria-label="Trilha de navegação"><ol><li><a href="/pt/">Início</a></li><li><a href="/pt/guias/">Guias</a></li><li aria-current="page">Resolver o 4×4</li></ol></nav>
+<h1>Como resolver o cubo mágico 4×4 por redução</h1>
+<p class="small updated">Atualizado em: <time datetime="2026-11-30">30 de novembro de 2026</time></p>
+<p class="lead">O 4×4 não é um cubo novo: é um 3×3 cujas peças vêm em pedaços. Se você juntar os quadradinhos de centro de cada cor e emparelhar as duas peças de cada aresta, o cubo passa a se comportar como um 3×3, e você termina com o método que já conhece. Isso se chama redução, e é como o app Kiube ensina o 4×4.</p>
+<p class="lead">Você deve estar à vontade com o <a href="/pt/guias/resolver-cubo-magico-3x3/">guia do 3×3</a> e com a <a href="/pt/guias/notacao-cubo-magico/">notação</a> dos movimentos largos (<code class="alg">Rw</code>) e das camadas internas (<code class="alg">2R</code>) antes de começar.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Nesta página</h2><ol><li><a href="#pecas">O que o 4×4 tem de diferente</a></li><li><a href="#estagio-1-centros">Estágio 1: os centros</a></li><li><a href="#estagio-2-arestas">Estágio 2: emparelhar as arestas</a></li><li><a href="#estagio-3-paridade">Estágio 3: paridade</a></li><li><a href="#estagio-4-tres-por-tres">Estágio 4: terminar como um 3×3</a></li><li><a href="#dicas">Dicas</a></li></ol></nav>
+<section id="pecas">
+<h2>O que o 4×4 tem de diferente</h2>
+<ul><li><strong>8 cantos</strong>, exatamente como no 3×3.</li><li><strong>24 centros</strong>: cada face tem um bloco 2×2 de quatro peças de centro. Elas não são fixas: as camadas internas as levam de uma face para outra.</li><li><strong>24 peças de aresta</strong> em pares: cada par é uma aresta com duas cores, e as duas peças precisam combinar para valer como aresta. As peças de uma aresta se chamam alas.</li></ul>
+<p>Como nenhum centro fica parado, nenhuma cor está presa a uma face. As cores só significam algo umas ao lado das outras, nos pares opostos de sempre: branco e amarelo, verde e azul, vermelho e laranja. Escolha as cores de modo que, com o branco em cima e o verde na frente, o vermelho fique à direita. Se você montar os centros no arranjo espelhado, o último estágio terminará com duas cores trocadas e você precisará refazer os centros.</p>
+<p>O plano tem quatro estágios: <strong>centros</strong>, <strong>arestas</strong>, uma <strong>conferência de paridade</strong> e o <strong>final de 3×3</strong>.</p>
+</section>
+<section id="estagio-1-centros">
+<h2>Estágio 1: os centros</h2>
+<p><strong>Objetivo:</strong> juntar, em cada face, as quatro peças de centro de uma cor. Arestas e cantos ficam como estão; nesta fase podem estar uma bagunça.</p>
+<p><strong>As fórmulas:</strong> <code class="alg">2D' F' 2U2 F 2D F' 2U2 F</code> troca três peças de centro num ciclo e não mexe em mais nada no cubo. A primeira peça vai do canto inferior direito da face da direita para o canto inferior direito da face da frente, a segunda vai dali para o canto superior direito da face de trás, e a terceira fecha o ciclo na face da direita. Outra fórmula, <code class="alg">U 2F 2D 2F' U' 2F 2D' 2F'</code>, também faz um ciclo de três centros (dois na face de cima, um na face da frente), e existem muitas outras.</p>
+<p><strong>Como usar:</strong> ache uma peça de centro numa face errada e uma face onde ela deveria estar. Se a peça não está onde a fórmula a pega, gire uma face antes, faça a fórmula e desfaça esse giro depois, por exemplo <code class="alg">D</code>, a fórmula e <code class="alg">D'</code>. O giro de preparação não estraga nada, porque é desfeito no fim. Repita até cada face ter uma só cor. Comece pela face que já tem mais peças certas.</p>
+</section>
+<section id="estagio-2-arestas">
+<h2>Estágio 2: emparelhar as arestas</h2>
+<p><strong>Objetivo:</strong> emparelhar todas as arestas: as duas alas de cada aresta precisam mostrar as mesmas duas cores, do mesmo jeito. Os centros que você terminou não podem se desfazer.</p>
+<p><strong>As fórmulas:</strong> <code class="alg">U F 2U2 F' U' F 2U2 F'</code> e <code class="alg">U F 2D F' U' F 2D' F'</code> trocam três alas num ciclo e deixam os centros, os cantos e as outras alas onde estavam. Com um giro antes e o giro contrário depois para preparar, qualquer ala chega à aresta que você está montando, por exemplo <code class="alg">R</code>, a fórmula e <code class="alg">R'</code>. Quando as doze arestas estão emparelhadas, o cubo é um 3×3 por dentro.</p>
+<p><strong>Dica:</strong> as duas alas de uma aresta se distinguem pela orientação, então cada ala tem exatamente uma forma de ficar num lugar. Se bem no fim duas alas só puderem ser emparelhadas trocando-as de lugar, a fórmula <code class="alg">2R2 F2 2R' F2 2L F2 2L' F2 D2 2L' D2 2R'</code> troca duas alas (as alas da direita das arestas de cima, atrás, e de baixo, atrás) e mais nada que se veja: os quatro centros da face de trás também giram meia volta entre si, o que não dá para notar quando os centros estão prontos.</p>
+</section>
+<section id="estagio-3-paridade">
+<h2>Estágio 3: paridade</h2>
+<p><strong>Objetivo:</strong> conferir se o cubo reduzido é um 3×3 possível e, se não for, corrigir. No 4×4 as fatias internas giram duas alas ao mesmo tempo, e isso pode deixar uma situação que um 3×3 de verdade nunca tem. Você não enxerga isso antes de resolver; descobre pelos sintomas no próximo estágio.</p>
+<ul><li><strong>Uma ou três arestas amarelas em cima</strong> quando você chega à cruz amarela (passo 4 do método do 3×3): uma aresta virada. Faça <code class="alg">Rw U2 2R' F2 Rw2 D2 2R' D2 Rw2 F2 2L U2 2R2 Rw'</code>. Ela move alas nas camadas de cima e de baixo, então a cruz branca se desfaz: depois da fórmula, recomece o método do 3×3 do passo 1.</li><li><strong>Exatamente dois cantos no lugar</strong> quando você posiciona os cantos amarelos (passo 6): duas arestas estão trocadas. Faça <code class="alg">2R2 U2 2R2 Uw2 2R2 2U2</code>, que troca as arestas de cima na frente e de cima atrás e mais nada, e depois refaça os passos 5 e 6.</li></ul>
+<p>Depois da primeira fórmula o problema da troca também pode aparecer; por isso as duas conferências são independentes. Você pode encontrar uma, as duas ou nenhuma.</p>
+</section>
+<section id="estagio-4-tres-por-tres">
+<h2>Estágio 4: terminar como um 3×3</h2>
+<p><strong>Objetivo:</strong> com centros e arestas prontos, o cubo é um 3×3 com peças grandes. Resolva-o com os sete passos do <a href="/pt/guias/resolver-cubo-magico-3x3/">guia do 3×3</a>, girando só as faces de fora. Os giros de fora fazem no cubo reduzido exatamente o que fazem num 3×3, então os centros e as arestas não se desfazem.</p>
+<p>Guarde os sintomas de paridade do estágio 3: uma aresta virada aparece na cruz amarela, e arestas trocadas aparecem na posição dos cantos.</p>
+</section>
+<section id="dicas">
+<h2>Dicas</h2>
+<ul><li>Tenha paciência: o 4×4 pede muito mais movimentos que o 3×3. Faça os centros e as arestas um de cada vez.</li><li>Confira sempre os pares opostos (branco–amarelo, verde–azul, vermelho–laranja) antes de se comprometer com um esquema de cores dos centros.</li><li>O app Kiube pode escanear o seu 4×4 e guiar você um movimento por vez, inclusive com as fórmulas acima.</li></ul>
+</section>
+</article>
+<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Guias relacionados</h2><ul class="cards"><li><a href="/pt/guias/resolver-cubo-magico-3x3/"><strong>Resolver o 3×3</strong><span>O método por camadas para iniciantes, em 7 passos, com cada algoritmo explicado.</span></a></li><li><a href="/pt/guias/resolver-cubo-magico-5x5/"><strong>Resolver o 5×5</strong><span>A mesma ideia de redução do 4×4, com centros fixos e sem paridade.</span></a></li><li><a href="/pt/guias/notacao-cubo-magico/"><strong>Notação dos movimentos</strong><span>R, U, F, L, D, B, o apóstrofo e o 2: como ler qualquer sequência de movimentos.</span></a></li></ul><p><a href="/pt/guias/">Todos os guias</a></p></section>
+<aside class="guide-cta" aria-labelledby="cta-h">
+  <h2 id="cta-h">Pratique passo a passo no Kiube</h2>
+  <p>O Kiube é um app para iPhone e iPad que ensina o 3×3, o 2×2, a pirâmide, o 4×4 e o 5×5 com vista plana, movimentos animados em 3D e escaneamento do seu próprio cubo pela câmera. Está em teste no TestFlight; deixe seu e-mail para saber do lançamento.</p>
+  <p class="row"><a class="btn primary" href="mailto:contato@amaral.pro?subject=Avise-me%20do%20lan%C3%A7amento%20do%20Kiube">Avise-me no lançamento</a>
+  <a class="btn ghost" href="/pt/">Conheça o Kiube</a></p>
+</aside>
+</main>
+<footer><div class="wrap">
+  <span class="grow">© 2026 Gilberto Amaral</span>
+  <a href="/pt/guias/">Guias</a>
+  <a href="/pt/about.html">Sobre</a>
+  <a href="/pt/privacy.html">Privacidade</a>
+  <a href="mailto:contato@amaral.pro">Contato</a>
+  <a href="/guides/solve-4x4-puzzle-cube/" hreflang="en" lang="en">English</a>
+  <a href="/es/guias/resolver-cubo-magico-4x4/" hreflang="es" lang="es">Español</a>
+</div></footer>
+</body>
+</html>

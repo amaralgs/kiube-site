@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f24">
+<title>Como resolver o cubo mágico 3×3: guia passo a passo</title>
+<meta name="description" content="Aprenda a resolver o cubo mágico 3×3 com um método simples por camadas em 7 passos: o que cada passo constrói, os algoritmos e os erros comuns.">
+<link rel="canonical" href="https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/">
+<link rel="alternate" hreflang="en" href="https://kiube.werker.com.br/guides/solve-3x3-puzzle-cube/">
+<link rel="alternate" hreflang="pt-BR" href="https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/">
+<link rel="alternate" hreflang="es" href="https://kiube.werker.com.br/es/guias/resolver-cubo-magico-3x3/">
+<link rel="alternate" hreflang="x-default" href="https://kiube.werker.com.br/guides/solve-3x3-puzzle-cube/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Kiube">
+<meta property="og:url" content="https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como resolver o cubo mágico 3×3: guia passo a passo">
+<meta property="og:description" content="Aprenda a resolver o cubo mágico 3×3 com um método simples por camadas em 7 passos: o que cada passo constrói, os algoritmos e os erros comuns.">
+<meta property="og:image" content="https://kiube.werker.com.br/assets/share-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kiube: um cubo mágico 3×3 colorido e o texto Aprenda o cubo. Um movimento por vez.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Como resolver o cubo mágico 3×3: guia passo a passo">
+<meta name="twitter:description" content="Aprenda a resolver o cubo mágico 3×3 com um método simples por camadas em 7 passos: o que cada passo constrói, os algoritmos e os erros comuns.">
+<meta name="twitter:image" content="https://kiube.werker.com.br/assets/share-pt.png">
+<meta name="twitter:image:alt" content="Kiube: um cubo mágico 3×3 colorido e o texto Aprenda o cubo. Um movimento por vez.">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "name": "Como resolver o cubo mágico 3×3, passo a passo", "description": "Aprenda a resolver o cubo mágico 3×3 com um método simples por camadas em 7 passos: o que cada passo constrói, os algoritmos e os erros comuns.", "inLanguage": "pt-BR", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "Gilberto Amaral"}, "publisher": {"@type": "Organization", "name": "Kiube", "url": "https://kiube.werker.com.br/", "logo": {"@type": "ImageObject", "url": "https://kiube.werker.com.br/icon.png"}}, "mainEntityOfPage": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/", "image": "https://kiube.werker.com.br/assets/stages/stage_1_white_cross.svg", "@type": "HowTo", "step": [{"@type": "HowToStep", "position": 1, "name": "Passo 1: a cruz branca", "text": "Objetivo: uma cruz branca na face de cima em que cada aresta branca também combina com o centro da lateral em que está. Uma cruz branca em cima, mas com as cores erradas nas laterais, não vale.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/#passo-1-cruz-branca", "image": "https://kiube.werker.com.br/assets/stages/stage_1_white_cross.svg"}, {"@type": "HowToStep", "position": 2, "name": "Passo 2: os cantos brancos", "text": "Objetivo: terminar a camada branca inteira: a face branca mais a primeira fileira de cada lateral.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/#passo-2-cantos-brancos", "image": "https://kiube.werker.com.br/assets/stages/stage_2_white_corners.svg"}, {"@type": "HowToStep", "position": 3, "name": "Passo 3: a camada do meio", "text": "Objetivo: colocar as quatro arestas da camada do meio, terminando as duas primeiras camadas. As arestas do meio são as que não têm amarelo.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/#passo-3-camada-do-meio", "image": "https://kiube.werker.com.br/assets/stages/stage_3_middle_layer.svg"}, {"@type": "HowToStep", "position": 4, "name": "Passo 4: a cruz amarela", "text": "Objetivo: fazer uma cruz amarela na face de cima. As laterais ainda não importam.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/#passo-4-cruz-amarela", "image": "https://kiube.werker.com.br/assets/stages/stage_4_yellow_cross.svg"}, {"@type": "HowToStep", "position": 5, "name": "Passo 5: alinhar as arestas amarelas", "text": "Objetivo: fazer cada aresta da cruz amarela combinar com o centro da lateral em que está.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/#passo-5-arestas-amarelas", "image": "https://kiube.werker.com.br/assets/stages/stage_5_yellow_edges.svg"}, {"@type": "HowToStep", "position": 6, "name": "Passo 6: posicionar os cantos amarelos", "text": "Objetivo: colocar cada canto amarelo no lugar certo, mesmo que ainda esteja torcido.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/#passo-6-posicao-dos-cantos", "image": "https://kiube.werker.com.br/assets/stages/stage_6_corners_position.svg"}, {"@type": "HowToStep", "position": 7, "name": "Passo 7: orientar os cantos amarelos", "text": "Objetivo: girar cada canto amarelo até o adesivo amarelo apontar para cima. Isso termina o cubo.", "url": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/#passo-7-orientar-cantos", "image": "https://kiube.werker.com.br/assets/stages/stage_7_corners_orient.svg"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://kiube.werker.com.br/pt/"}, {"@type": "ListItem", "position": 2, "name": "Guias", "item": "https://kiube.werker.com.br/pt/guias/"}, {"@type": "ListItem", "position": 3, "name": "Resolver o 3×3", "item": "https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="topbar"><div class="in">
+  <a class="brand" href="/pt/"><img src="/icon.png" alt="" width="28" height="28">Kiube</a>
+  <nav aria-label="Main">
+    <a href="/pt/guias/">Guias</a>
+    <a class="lang" href="/guides/solve-3x3-puzzle-cube/" hreflang="en" lang="en">EN</a>
+    <a class="lang" href="/es/guias/resolver-cubo-magico-3x3/" hreflang="es" lang="es">ES</a>
+  </nav>
+</div></header>
+<main class="page guide" id="main">
+<article>
+<nav class="crumbs" aria-label="Trilha de navegação"><ol><li><a href="/pt/">Início</a></li><li><a href="/pt/guias/">Guias</a></li><li aria-current="page">Resolver o 3×3</li></ol></nav>
+<h1>Como resolver o cubo mágico 3×3, passo a passo</h1>
+<p class="small updated">Atualizado em: <time datetime="2026-11-30">30 de novembro de 2026</time></p>
+<p class="lead">Este guia para iniciantes ensina o clássico método por camadas do cubo mágico 3×3 em sete passos. Você não vai decorar uma lista enorme de movimentos: cada passo constrói uma coisa clara, você entende por que funciona, e os únicos algoritmos de que precisa são sequências curtas que você repete até ficarem naturais.</p>
+<p class="lead">É o mesmo método que o app Kiube ensina, e cada sequência abaixo foi testada num cubo simulado, inclusive em milhares de embaralhamentos aleatórios resolvidos com exatamente estas regras.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Nesta página</h2><ol><li><a href="#antes">Antes de começar</a></li><li><a href="#passo-1-cruz-branca">Passo 1: a cruz branca</a></li><li><a href="#passo-2-cantos-brancos">Passo 2: os cantos brancos</a></li><li><a href="#passo-3-camada-do-meio">Passo 3: a camada do meio</a></li><li><a href="#passo-4-cruz-amarela">Passo 4: a cruz amarela</a></li><li><a href="#passo-5-arestas-amarelas">Passo 5: alinhar as arestas amarelas</a></li><li><a href="#passo-6-posicao-dos-cantos">Passo 6: posicionar os cantos amarelos</a></li><li><a href="#passo-7-orientar-cantos">Passo 7: orientar os cantos amarelos</a></li><li><a href="#erros-comuns">Erros comuns e como corrigir</a></li><li><a href="#proximos">E agora?</a></li></ol></nav>
+<section id="antes">
+<h2>Antes de começar</h2>
+<p>Pegue um cubo mágico 3×3 comum. Em quase todos os cubos as faces opostas são branco e amarelo, verde e azul, vermelho e laranja. Os seis <strong>centros</strong> (o quadrado do meio de cada face) nunca mudam de posição entre si, então a cor de um centro dá nome à face. Todo o método consiste em colocar cada aresta e cada canto ao lado dos centros com que combinam.</p>
+<h3>As peças</h3>
+<ul><li><strong>6 centros</strong>, de uma cor cada. Só giram no lugar.</li><li><strong>12 arestas</strong>, de duas cores cada. Uma aresta só troca de lugar com outras arestas.</li><li><strong>8 cantos</strong>, de três cores cada. Um canto só troca de lugar com outros cantos.</li></ul>
+<h3>Como segurar o cubo</h3>
+<p>Comece com o centro branco em cima e o centro verde virado para você. A partir do passo 2 você segura o cubo com o amarelo em cima. Muitas vezes você vai girar o cubo inteiro na mão para levar uma peça para a frente ou para a direita: tudo bem, desde que a face de cima continue a mesma.</p>
+<h3>Como ler os movimentos</h3>
+<p>Os movimentos são escritos com letras: <strong>U</strong>, <strong>D</strong>, <strong>F</strong>, <strong>B</strong>, <strong>L</strong>, <strong>R</strong>, as faces de cima, de baixo, da frente, de trás, da esquerda e da direita (as letras vêm dos nomes em inglês: Up, Down, Front, Back, Left, Right). Uma letra sozinha é um quarto de volta no sentido horário, olhando de frente para aquela face. Uma letra com apóstrofo, como <code class="alg">R'</code>, é um quarto de volta no sentido anti-horário, e um 2, como <code class="alg">R2</code>, é meia volta. As sequências se leem da esquerda para a direita. Se isso é novidade, leia antes o <a href="/pt/guias/notacao-cubo-magico/">guia de notação</a>; leva dois minutos.</p>
+</section>
+<section id="passo-1-cruz-branca">
+<h2>Passo 1: a cruz branca</h2>
+<figure class="stagefig"><img src="/assets/stages/stage_1_white_cross.svg" alt="Objetivo do passo 1: uma cruz branca na face de cima, com os cantos ainda por resolver" width="96" height="96" loading="lazy"><figcaption>Objetivo do passo 1</figcaption></figure>
+<p><strong>Objetivo:</strong> uma cruz branca na face de cima em que cada aresta branca também combina com o centro da lateral em que está. Uma cruz branca em cima, mas com as cores erradas nas laterais, não vale.</p>
+<p><strong>Por que funciona:</strong> os centros são a sua referência. A aresta branco-verde precisa ficar entre os centros branco e verde, e assim por diante. Não há fórmula aqui: você usa a camada de baixo como bancada e sobe uma aresta de cada vez, sem desmanchar as que já estão no lugar.</p>
+<p>Pegue uma aresta branca e veja qual é a outra cor dela; esse é o centro ao lado do qual ela precisa ficar. Depois:</p>
+<ul><li><strong>Aresta na camada de baixo, com o branco olhando para baixo:</strong> gire a camada D até a outra cor da aresta ficar bem embaixo do centro da mesma cor e depois dê meia volta na face lateral (<code class="alg">F2</code> se for a da frente, <code class="alg">R2</code> se for a da direita, e assim por diante). A aresta sobe com o branco em cima.</li><li><strong>Aresta na camada de baixo, com o branco olhando para o lado:</strong> gire o cubo inteiro para que o centro da outra cor da aresta fique à sua direita. Gire D até a aresta ficar embaixo da face da frente, com o branco olhando para você, e faça <code class="alg">F' R F</code>. A aresta sobe para o lugar dela e as arestas da cruz que você já tinha voltam ao lugar.</li><li><strong>Aresta na camada do meio:</strong> gire a face lateral que a leva para baixo, gire a camada de baixo uma vez e devolva a face lateral. Para a aresta da frente à direita isso é <code class="alg">R' D' R</code>. Agora ela está na camada de baixo: use um dos dois casos acima.</li><li><strong>Aresta em cima, mas no lugar errado ou com o branco para o lado:</strong> dê meia volta na face lateral dela para derrubá-la na camada de baixo e use os casos acima.</li></ul>
+<p>Trabalhe primeiro nas arestas que não estão na camada de cima e só derrube uma aresta de cima mal colocada quando não restar mais nada. Repita até as quatro arestas brancas estarem em cima e cada lateral combinar com o seu centro.</p>
+</section>
+<section id="passo-2-cantos-brancos">
+<h2>Passo 2: os cantos brancos</h2>
+<figure class="stagefig"><img src="/assets/stages/stage_2_white_corners.svg" alt="Objetivo do passo 2: a face branca inteira pronta, com a cruz branca e os quatro cantos brancos" width="96" height="96" loading="lazy"><figcaption>Objetivo do passo 2</figcaption></figure>
+<p><strong>Objetivo:</strong> terminar a camada branca inteira: a face branca mais a primeira fileira de cada lateral.</p>
+<p><strong>Por que funciona:</strong> cada canto tem três cores e só cabe num lugar, entre os três centros dessas cores. A sequência <code class="alg">R U R' U'</code> tira um canto da camada de baixo, gira e devolve, sem mexer no resto da camada branca. Repetida, ela continua girando o canto até o branco olhar para baixo.</p>
+<p>Primeiro vire o cubo de ponta-cabeça, como um volante, meia volta, para o verde continuar na frente: a cruz fica embaixo e o amarelo em cima. Daqui até o fim você segura o cubo com o amarelo em cima.</p>
+<ol><li>Ache um canto com branco na camada de cima. Gire só a camada de cima (U) até ele ficar bem acima do seu lugar, o encaixe entre os centros das duas outras cores dele.</li><li>Gire o cubo inteiro para esse encaixe ficar na frente, à direita, embaixo.</li><li>Repita <code class="alg">R U R' U'</code> até o canto descer para o encaixe com o branco para baixo e as cores laterais combinando. Veja onde está o adesivo branco antes de começar: olhando para a direita são 1 repetição, olhando para cima 3, olhando para a frente 5. Não pare no meio.</li><li>Se um canto branco está na camada de baixo, no encaixe errado ou torcido, leve-o para a frente, à direita, embaixo e faça <code class="alg">R U R' U'</code> uma vez. Ele sobe para a camada de cima e você volta ao primeiro item.</li></ol>
+<p>Com os quatro no lugar, a camada branca está completa e as cores laterais combinam com os centros.</p>
+</section>
+<section id="passo-3-camada-do-meio">
+<h2>Passo 3: a camada do meio</h2>
+<figure class="stagefig"><img src="/assets/stages/stage_3_middle_layer.svg" alt="Objetivo do passo 3: as duas primeiras camadas prontas, restando só a camada de cima" width="96" height="96" loading="lazy"><figcaption>Objetivo do passo 3</figcaption></figure>
+<p><strong>Objetivo:</strong> colocar as quatro arestas da camada do meio, terminando as duas primeiras camadas. As arestas do meio são as que não têm amarelo.</p>
+<p><strong>Por que funciona:</strong> as fórmulas tiram um canto branco por um instante, encaixam a aresta e devolvem o canto, então a camada branca continua inteira.</p>
+<ol><li>Ache uma aresta da camada de cima sem amarelo. Gire a camada de cima até a cor lateral da aresta ficar acima do centro da mesma cor, um T de ponta-cabeça. Gire o cubo inteiro para essa face ficar virada para você.</li><li>Olhe a cor de cima da aresta. Se ela combina com o centro da direita, a aresta vai para a direita: faça <code class="alg">U R U' R' U' F' U F</code>.</li><li>Se combina com o centro da esquerda, a aresta vai para a esquerda: faça <code class="alg">U' L' U L U F U' F'</code>.</li><li>Se uma aresta do meio está presa no lugar errado ou virada, leve-a para a frente, à direita, e faça a fórmula da direita uma vez, seja qual for a aresta de cima. Ela sobe para a camada de cima e você recomeça do primeiro item.</li></ol>
+<p>Repita até as quatro arestas do meio estarem no lugar. A camada de cima vai parecer bagunçada neste passo; é normal.</p>
+</section>
+<section id="passo-4-cruz-amarela">
+<h2>Passo 4: a cruz amarela</h2>
+<figure class="stagefig"><img src="/assets/stages/stage_4_yellow_cross.svg" alt="Objetivo do passo 4: uma cruz amarela na face de cima" width="96" height="96" loading="lazy"><figcaption>Objetivo do passo 4</figcaption></figure>
+<p><strong>Objetivo:</strong> fazer uma cruz amarela na face de cima. As laterais ainda não importam.</p>
+<p><strong>Por que funciona:</strong> tudo o que falta está na camada de cima, e a fórmula <code class="alg">F R U R' U' F'</code> vira arestas de cima e devolve as duas primeiras camadas ao lugar no fim. O desenho amarelo em cima vai de ponto para L, de L para linha e de linha para cruz.</p>
+<p>Olhe só os adesivos amarelos da face de cima. Você vai ver um ponto, um L (duas arestas amarelas que se encontram num canto), uma linha ou a cruz.</p>
+<ul><li><strong>Ponto:</strong> faça a fórmula uma vez e veja o que aparece. No total você precisa dela três vezes.</li><li><strong>L:</strong> gire a camada de cima até o L apontar para trás e para a esquerda (as arestas amarelas ficam atrás e à esquerda). Faça a fórmula. Você precisa dela duas vezes.</li><li><strong>Linha:</strong> gire a camada de cima para a linha ficar deitada, da esquerda para a direita. Faça a fórmula uma vez.</li></ul>
+<p class="algline"><code class="alg">F R U R' U' F'</code></p>
+<p>Olhe a face de cima de novo e repita até a cruz aparecer.</p>
+</section>
+<section id="passo-5-arestas-amarelas">
+<h2>Passo 5: alinhar as arestas amarelas</h2>
+<figure class="stagefig"><img src="/assets/stages/stage_5_yellow_edges.svg" alt="Objetivo do passo 5: a cruz amarela com cada aresta combinando com o centro da sua lateral" width="96" height="96" loading="lazy"><figcaption>Objetivo do passo 5</figcaption></figure>
+<p><strong>Objetivo:</strong> fazer cada aresta da cruz amarela combinar com o centro da lateral em que está.</p>
+<p><strong>Por que funciona:</strong> a cruz está pronta, mas as arestas podem estar fora de ordem. A fórmula <code class="alg">R U R' U R U2 R' U</code> troca a aresta da frente com a da esquerda e deixa as de trás e da direita onde estão, sem mexer nas duas primeiras camadas.</p>
+<ol><li>Gire a camada de cima até pelo menos duas arestas combinarem com os centros laterais.</li><li>Se as quatro combinam, vá para o passo 6.</li><li>Se duas arestas <em>vizinhas</em> combinam, gire o cubo inteiro para elas ficarem atrás e à direita e faça <code class="alg">R U R' U R U2 R' U</code>.</li><li>Se as duas arestas certas são <em>opostas</em>, ou se nenhum giro da camada de cima dá duas combinações, faça a fórmula uma vez em qualquer posição e olhe de novo.</li></ol>
+<p>Este passo nunca passa de duas aplicações da fórmula.</p>
+</section>
+<section id="passo-6-posicao-dos-cantos">
+<h2>Passo 6: posicionar os cantos amarelos</h2>
+<figure class="stagefig"><img src="/assets/stages/stage_6_corners_position.svg" alt="Objetivo do passo 6: os quatro cantos amarelos nos lugares certos, mesmo que ainda torcidos" width="96" height="96" loading="lazy"><figcaption>Objetivo do passo 6</figcaption></figure>
+<p><strong>Objetivo:</strong> colocar cada canto amarelo no lugar certo, mesmo que ainda esteja torcido.</p>
+<p><strong>Por que funciona:</strong> um canto está no lugar quando tem as mesmas três cores dos três centros ao redor, não importa para onde aponta o amarelo dele. A sequência <code class="alg">U R U' L' U R' U' L</code> mantém o canto da frente à direita parado e faz os outros três trocarem de lugar num ciclo.</p>
+<ol><li>Procure um canto que já esteja no lugar dele. Gire o cubo inteiro para ele ficar na frente, à direita, em cima.</li><li>Faça <code class="alg">U R U' L' U R' U' L</code>. Confira os cantos de novo e repita, sempre com um canto certo na frente à direita, até os quatro estarem no lugar.</li><li>Se nenhum canto está no lugar, faça a sequência uma vez em qualquer posição e olhe de novo.</li></ol>
+<p>Leva no máximo três aplicações. Se exatamente dois cantos estão no lugar e os outros dois não se resolvem, veja a seção de erros: o cubo pode ter sido montado errado.</p>
+</section>
+<section id="passo-7-orientar-cantos">
+<h2>Passo 7: orientar os cantos amarelos</h2>
+<figure class="stagefig"><img src="/assets/stages/stage_7_corners_orient.svg" alt="Objetivo do passo 7: o cubo resolvido, com todos os cantos amarelos para cima" width="96" height="96" loading="lazy"><figcaption>Objetivo do passo 7</figcaption></figure>
+<p><strong>Objetivo:</strong> girar cada canto amarelo até o adesivo amarelo apontar para cima. Isso termina o cubo.</p>
+<p><strong>Por que funciona:</strong> <code class="alg">R' D' R D</code> gira o canto da frente à direita, em cima. No caminho as camadas de baixo parecem estragadas, e isso é normal: quando todos os cantos de cima estiverem certos, elas voltam sozinhas. O segredo é nunca girar o cubo inteiro neste passo, só a camada de cima.</p>
+<ol><li>Gire a camada de cima até um canto cujo amarelo não aponta para cima ficar na frente, à direita, em cima. A partir daqui não gire mais o cubo inteiro.</li><li>Repita <code class="alg">R' D' R D</code> até o amarelo desse canto apontar para cima. Se o amarelo olha para a direita, são 2 repetições; se olha para a frente, 4.</li><li>Gire só a camada de cima (U) para trazer o próximo canto torcido para a frente à direita e repita o item anterior. Pule os cantos que já têm o amarelo em cima.</li><li>No fim, gire a camada de cima até todas as laterais combinarem com os centros. O cubo está resolvido.</li></ol>
+</section>
+<section id="erros-comuns">
+<h2>Erros comuns e como corrigir</h2>
+<ul><li><strong>Uma cruz que combina só em cima.</strong> Se as cores laterais de uma aresta branca não combinam com os centros, o passo 3 vai falhar depois. Confira as laterais da cruz antes de seguir.</li><li><strong>Parar uma sequência repetida no meio.</strong> Nos passos 2 e 7 o cubo parece pior antes de melhorar. Termine as repetições de cada canto.</li><li><strong>Girar o cubo inteiro no passo 7.</strong> A fórmula só funciona com uma pegada fixa. Entre um canto e outro, gire só a camada de cima.</li><li><strong>Usar o lado errado.</strong> Nos passos 3 e 5 a fórmula não é simétrica. Se a peça vai para a esquerda, use a versão da esquerda, ou gire o cubo e use a da direita.</li><li><strong>Confusão com o sentido horário.</strong> Um movimento é horário olhando para aquela face. A face de baixo parece girar ao contrário porque você olha para ela por baixo.</li><li><strong>Um último passo impossível.</strong> Um único canto torcido ou uma única aresta virada não acontece num cubo que só foi girado. Se você vir isso, o cubo foi desmontado e montado errado (ou um adesivo foi trocado); desmonte e monte de novo já resolvido.</li></ul>
+</section>
+<section id="proximos">
+<h2>E agora?</h2>
+<p>Quando você resolver o cubo devagar, sem olhar esta página, as mesmas ideias abrem os outros cubos: o <a href="/pt/guias/resolver-cubo-magico-2x2/">2×2</a> é um 3×3 sem arestas, o <a href="/pt/guias/resolver-cubo-magico-4x4/">4×4</a> e o <a href="/pt/guias/resolver-cubo-magico-5x5/">5×5</a> se resolvem transformando-os num 3×3, e a <a href="/pt/guias/resolver-piramide-pyraminx/">pirâmide</a> tem um método curto próprio.</p>
+<p>O Kiube transforma este guia numa ferramenta de prática: uma vista plana de cada passo, um cubo 3D que anima cada movimento e um escaneamento pela câmera que diz em que passo está o seu cubo.</p>
+</section>
+</article>
+<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Guias relacionados</h2><ul class="cards"><li><a href="/pt/guias/notacao-cubo-magico/"><strong>Notação dos movimentos</strong><span>R, U, F, L, D, B, o apóstrofo e o 2: como ler qualquer sequência de movimentos.</span></a></li><li><a href="/pt/guias/resolver-cubo-magico-2x2/"><strong>Resolver o 2×2</strong><span>Três passos e três faces: a camada branca, amarelo para cima, cantos no lugar.</span></a></li><li><a href="/pt/guias/resolver-cubo-magico-4x4/"><strong>Resolver o 4×4</strong><span>Reduza-o a um 3×3: centros, arestas emparelhadas, final de 3×3 e as duas correções de paridade.</span></a></li></ul><p><a href="/pt/guias/">Todos os guias</a></p></section>
+<aside class="guide-cta" aria-labelledby="cta-h">
+  <h2 id="cta-h">Pratique passo a passo no Kiube</h2>
+  <p>O Kiube é um app para iPhone e iPad que ensina o 3×3, o 2×2, a pirâmide, o 4×4 e o 5×5 com vista plana, movimentos animados em 3D e escaneamento do seu próprio cubo pela câmera. Está em teste no TestFlight; deixe seu e-mail para saber do lançamento.</p>
+  <p class="row"><a class="btn primary" href="mailto:contato@amaral.pro?subject=Avise-me%20do%20lan%C3%A7amento%20do%20Kiube">Avise-me no lançamento</a>
+  <a class="btn ghost" href="/pt/">Conheça o Kiube</a></p>
+</aside>
+</main>
+<footer><div class="wrap">
+  <span class="grow">© 2026 Gilberto Amaral</span>
+  <a href="/pt/guias/">Guias</a>
+  <a href="/pt/about.html">Sobre</a>
+  <a href="/pt/privacy.html">Privacidade</a>
+  <a href="mailto:contato@amaral.pro">Contato</a>
+  <a href="/guides/solve-3x3-puzzle-cube/" hreflang="en" lang="en">English</a>
+  <a href="/es/guias/resolver-cubo-magico-3x3/" hreflang="es" lang="es">Español</a>
+</div></footer>
+</body>
+</html>

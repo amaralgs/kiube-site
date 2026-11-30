@@ -1,6 +1,6 @@
 # Kiube
 
-> Kiube is an iPhone and iPad app that teaches how to solve five puzzles (3x3, 2x2, pyramid, 4x4 and 5x5; "cubo magico" in Portuguese) with clear step-by-step methods (7 steps for the 3x3), a flat view and animated 3D moves, plus a camera scan of your own puzzle. Available in Portuguese and English. No account. Currently in testing on TestFlight; not yet on the App Store.
+> Kiube is an iPhone and iPad app that teaches how to solve five puzzles (3x3, 2x2, pyramid, 4x4 and 5x5; "cubo magico" in Portuguese) with clear step-by-step methods (7 steps for the 3x3), a flat view and animated 3D moves, plus a camera scan of your own puzzle. Available in English, Portuguese and Spanish. No account. Currently in testing on TestFlight; not yet on the App Store.
 
 ## Pages
 
@@ -11,6 +11,30 @@
 - [Politica de privacidade](https://kiube.werker.com.br/pt/privacy.html)
 - [Home (Spanish)](https://kiube.werker.com.br/es/): version en espanol (cubo magico)
 - [Politica de privacidad](https://kiube.werker.com.br/es/privacy.html)
+
+## Guides (how to solve the puzzles)
+
+- [Puzzle cube guides (English)](https://kiube.werker.com.br/guides/): Free step-by-step guides to solve the 3×3, 2×2, pyramid, 4×4 and 5×5 puzzle cubes, plus a plain-English guide to the move notation.
+  - [How to Solve the 3×3 Puzzle Cube: Beginner's Guide](https://kiube.werker.com.br/guides/solve-3x3-puzzle-cube/): Learn to solve the 3×3 puzzle cube with a simple 7-step layer-by-layer method: what each step builds, the key moves, and the mistakes to avoid.
+  - [Puzzle Cube Notation: R U F L D B, Prime and Wide Moves](https://kiube.werker.com.br/guides/puzzle-cube-notation/): A plain guide to puzzle cube notation: what R U F L D B mean, how ' and 2 work, wide moves like Rw, inner layers like 2R, and rotations x y z.
+  - [How to Solve the 2×2 Puzzle Cube: Step-by-Step Guide](https://kiube.werker.com.br/guides/solve-2x2-puzzle-cube/): Solve the 2×2 puzzle cube in three steps: the first layer, orienting the top corners and placing them. Only three faces to turn, no centers to track.
+  - [How to Solve the Pyraminx (Pyramid Puzzle) Step by Step](https://kiube.werker.com.br/guides/solve-pyraminx-pyramid-puzzle/): Solve the Pyraminx pyramid puzzle in four steps: line up the centers, place the base edges, the top edges, then twist the tips. Notation included.
+  - [How to Solve the 4×4 Puzzle Cube: Reduction Method](https://kiube.werker.com.br/guides/solve-4x4-puzzle-cube/): Solve the 4×4 puzzle cube by reduction: build the centers, pair the edges, solve it as a 3×3 and fix parity. Formulas explained.
+  - [How to Solve the 5×5 Puzzle Cube: Reduction Method](https://kiube.werker.com.br/guides/solve-5x5-puzzle-cube/): Solve the 5×5 puzzle cube by reduction: gather the centers around the fixed ones, pair the edges, then finish as a 3×3. No parity to fix.
+- [Guias do cubo mágico (Portuguese)](https://kiube.werker.com.br/pt/guias/): Guias gratuitos, passo a passo, para resolver o cubo mágico 3×3, 2×2, 4×4, 5×5 e a pirâmide, além de um guia simples da notação dos movimentos.
+  - [Como resolver o cubo mágico 3×3: guia passo a passo](https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-3x3/): Aprenda a resolver o cubo mágico 3×3 com um método simples por camadas em 7 passos: o que cada passo constrói, os algoritmos e os erros comuns.
+  - [Notação do cubo mágico: R U F L D B, ' e 2 explicados](https://kiube.werker.com.br/pt/guias/notacao-cubo-magico/): Guia simples da notação do cubo mágico: o que significam R U F L D B, o apóstrofo e o 2, movimentos largos como Rw, camadas internas e rotações x y z.
+  - [Como resolver o cubo mágico 2×2: guia passo a passo](https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-2x2/): Resolva o cubo mágico 2×2 em três passos: a primeira camada, orientar os cantos de cima e colocá-los no lugar. Só três faces, sem centros para acompanhar.
+  - [Como resolver a pirâmide Pyraminx passo a passo](https://kiube.werker.com.br/pt/guias/resolver-piramide-pyraminx/): Resolva a pirâmide Pyraminx em quatro passos: alinhar os centros, colocar as arestas da base, as do topo e girar as pontas. Com notação.
+  - [Como resolver o cubo mágico 4×4: método de redução](https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-4x4/): Resolva o cubo mágico 4×4 por redução: monte os centros, emparelhe as arestas, resolva como um 3×3 e corrija a paridade. Fórmulas explicadas.
+  - [Como resolver o cubo mágico 5×5: método de redução](https://kiube.werker.com.br/pt/guias/resolver-cubo-magico-5x5/): Resolva o cubo mágico 5×5 por redução: junte os centros em volta dos fixos, emparelhe as arestas e termine como um 3×3. Sem paridade para corrigir.
+- [Guías del cubo mágico (Spanish)](https://kiube.werker.com.br/es/guias/): Guías gratuitas, paso a paso, para resolver el cubo mágico 3×3, 2×2, 4×4, 5×5 y la pirámide, además de una guía sencilla de la notación de movimientos.
+  - [Cómo resolver el cubo mágico 3×3: guía paso a paso](https://kiube.werker.com.br/es/guias/resolver-cubo-magico-3x3/): Aprende a resolver el cubo mágico 3×3 con un método sencillo por capas en 7 pasos: qué construye cada paso, los algoritmos y los errores comunes.
+  - [Notación del cubo mágico: R U F L D B, ' y 2 explicados](https://kiube.werker.com.br/es/guias/notacion-cubo-magico/): Guía sencilla de la notación del cubo mágico: qué significan R U F L D B, el apóstrofo y el 2, movimientos amplios como Rw, capas internas y rotaciones.
+  - [Cómo resolver el cubo mágico 2×2: guía paso a paso](https://kiube.werker.com.br/es/guias/resolver-cubo-magico-2x2/): Resuelve el cubo mágico 2×2 en tres pasos: la primera capa, orientar las esquinas de arriba y colocarlas. Solo tres caras, sin centros que seguir.
+  - [Cómo resolver la pirámide Pyraminx paso a paso](https://kiube.werker.com.br/es/guias/resolver-piramide-pyraminx/): Resuelve la pirámide Pyraminx en cuatro pasos: alinear los centros, colocar las aristas de la base, las de la cima y girar las puntas. Con notación.
+  - [Cómo resolver el cubo mágico 4×4: método de reducción](https://kiube.werker.com.br/es/guias/resolver-cubo-magico-4x4/): Resuelve el cubo mágico 4×4 por reducción: arma los centros, empareja las aristas, resuélvelo como un 3×3 y corrige la paridad. Fórmulas explicadas.
+  - [Cómo resolver el cubo mágico 5×5: método de reducción](https://kiube.werker.com.br/es/guias/resolver-cubo-magico-5x5/): Resuelve el cubo mágico 5×5 por reducción: junta los centros alrededor de los fijos, empareja las aristas y termina como un 3×3. Sin paridad que corregir.
 
 ## The 3x3 method in 7 steps
 

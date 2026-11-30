@@ -8,6 +8,8 @@ from urllib.parse import quote
 import pathlib
 import datetime
 
+import guides  # tools/guides.py: how-to guides (texts in guides_en.py, guides_pt.py, guides_es.py)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://kiube.werker.com.br"
 LASTMOD = datetime.date.today().isoformat()
@@ -16,6 +18,11 @@ LANGS = ("en", "pt", "es")
 HL = {"en": "en", "pt": "pt-BR", "es": "es"}
 SHORT = {"en": "EN", "pt": "PT", "es": "ES"}
 NAMES = {"en": "English", "pt": "Português", "es": "Español"}
+
+
+def gctx():
+    """What guides.py needs from this module (it never imports build.py)."""
+    return {"BASE": BASE, "T": T, "LANGS": LANGS, "HL": HL, "SHORT": SHORT, "NAMES": NAMES}
 
 
 def lpath(lang):
@@ -442,9 +449,11 @@ def topbar(lang, page, full):
     pre = "" if lang == "en" else "../"
     nav = (f'<a class="hide-sm" href="#features">{t["nav_features"]}</a>'
            f'<a class="hide-sm" href="#method">{t["nav_method"]}</a>'
+           f'<a class="hide-sm" href="{guides.path(lang)}">{guides.content(lang)[0]["guides"]}</a>'
            f'<a class="hide-sm" href="#faq">{t["nav_faq"]}</a>'
            f'<a class="hide-sm" href="#privacy">{t["nav_privacy"]}</a>'
-           f'<a href="#get">{t["nav_get"]}</a>') if full else f'<a href="./">{t["home"]}</a>'
+           f'<a href="#get">{t["nav_get"]}</a>') if full else (
+        f'<a href="./">{t["home"]}</a><a href="{guides.path(lang)}">{guides.content(lang)[0]["guides"]}</a>')
     home = "./"
     return f'''<header class="topbar"><div class="in">
   <a class="brand" href="{home}"><img src="{pre}icon.png" alt="" width="28" height="28">Kiube</a>
@@ -460,6 +469,7 @@ def footer(lang, page):
     t = T[lang]
     return f'''<footer><div class="wrap">
   <span class="grow">© 2026 Gilberto Amaral</span>
+  <a href="{guides.path(lang)}">{guides.content(lang)[0]['guides']}</a>
   <a href="about.html">{t['about']}</a>
   <a href="privacy.html">{t['privacy']}</a>
   <a href="mailto:contato@amaral.pro">{t['contact']}</a>
@@ -482,6 +492,7 @@ def cube():
 def index(lang):
     t = T[lang]
     pre = "" if lang == "en" else "../"
+    gs = guides.home_section(lang, gctx())
     out = [head(lang, "index", t["title"], t["desc"]), topbar(lang, "index", True)]
     out.append(f'''<main id="main">
 <section class="hero">
@@ -525,6 +536,7 @@ def index(lang):
   </div>
 </section>
 
+{gs}
 <section class="block">
   <div class="wrap split">
     <div>
@@ -640,6 +652,7 @@ def sitemap():
             own, allu = urls(lang, page)
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HL[l]}" href="{allu[l]}"/>' for l in LANGS)
             rows.append(f'  <url><loc>{allu[lang]}</loc><lastmod>{LASTMOD}</lastmod>{alts}</url>')
+    rows.extend(guides.sitemap_rows(gctx()))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
 
@@ -649,7 +662,7 @@ def llms_txt():
     faq = "\n".join(f"- {q} {a}" for q, a in t["faq"])
     return f"""# Kiube
 
-> Kiube is an iPhone and iPad app that teaches how to solve five puzzles (3x3, 2x2, pyramid, 4x4 and 5x5; "cubo magico" in Portuguese) with clear step-by-step methods (7 steps for the 3x3), a flat view and animated 3D moves, plus a camera scan of your own puzzle. Available in Portuguese and English. No account. Currently in testing on TestFlight; not yet on the App Store.
+> Kiube is an iPhone and iPad app that teaches how to solve five puzzles (3x3, 2x2, pyramid, 4x4 and 5x5; "cubo magico" in Portuguese) with clear step-by-step methods (7 steps for the 3x3), a flat view and animated 3D moves, plus a camera scan of your own puzzle. Available in English, Portuguese and Spanish. No account. Currently in testing on TestFlight; not yet on the App Store.
 
 ## Pages
 
@@ -661,6 +674,7 @@ def llms_txt():
 - [Home (Spanish)]({BASE}/es/): version en espanol (cubo magico)
 - [Politica de privacidad]({BASE}/es/privacy.html)
 
+{guides.llms_section(gctx())}
 ## The 3x3 method in 7 steps
 
 1. White cross  2. White corners  3. Middle layer  4. Yellow cross  5. Yellow edges  6. Position the yellow corners  7. Orient the yellow corners
@@ -682,6 +696,7 @@ def main():
         (d / "index.html").write_text(index(lang))
         (d / "about.html").write_text(about(lang))
         (d / "privacy.html").write_text(privacy(lang))
+    guides.write_all(ROOT, gctx())
     (ROOT / "sitemap.xml").write_text(sitemap())
     (ROOT / "llms.txt").write_text(llms_txt())
     print("site generated")
