@@ -47,7 +47,7 @@
 - Do I need a physical puzzle? To practice, yes: a standard puzzle of the kind you want to learn. Kiube shows what each step builds and how every move turns, but the moves are learned in your hands.
 - What age is Kiube for? Kiube is made for teenagers and adults. It is not directed to children under 13.
 - How long does it take to learn? It depends on the person. Kiube splits the method into 7 small steps with no deadline, so you can stop and come back to the step where you were.
-- Is Kiube free? The test version is free. A free version with ads and a paid ad-free version are planned; prices are not set yet.
+- Is Kiube free? Kiube is free and shows small, non-personalized ads on browsing screens (never in the lessons, the guide or the camera). A paid way to remove them may come later; no price is set yet.
 - When does Kiube launch? There is no date yet. Kiube is in testing on TestFlight. Send an e-mail from the button on this page to be notified at launch.
 - Do I need an account? No. There is no sign-up, and your progress stays on your device.
 - Which languages and devices does it support? English, Portuguese and Spanish, on iPhone and iPad (iOS 16 or later). Android is planned for a later stage, without a date.
